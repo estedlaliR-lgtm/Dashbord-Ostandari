@@ -1,0 +1,19 @@
+{
+  "name": "stdsidebar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "npm@10.9.9",
+  "scripts": {
+    "dev": "tailwindcss -i ./src/input.css -o ./src/tailwind.css && vite --host 0.0.0.0 --port 3000 --strictPort",
+    "build": "tailwindcss -i ./src/input.css -o ./src/tailwind.css --minify && vite build"
+  },
+  "dependencies": {
+    "alpinejs": "3.17.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5",
+    "vite": "8.3.7"
+  }
+}

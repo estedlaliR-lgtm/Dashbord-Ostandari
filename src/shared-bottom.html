@@ -1,0 +1,19 @@
+      <nav class="mobile-bottom-navigation" aria-label="ناوبری سریع موبایل">
+        <a class="mobile-bottom-link" href="/dashboard/" @click="selectItem('dashboard')" :class="{ 'is-active': isItemActive('dashboard') }" :aria-current="isItemActive('dashboard') ? 'page' : null">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m3.8 10.5 8.2-7 8.2 7v9.2a1.5 1.5 0 0 1-1.5 1.5h-13a1.5 1.5 0 0 1-1.5-1.5v-9.2Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 21v-7h6v7" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          <span>پیشخوان</span>
+        </a>
+        <a class="mobile-bottom-link" href="/users/list/" @click="selectItem('users')" :class="{ 'is-active': isItemActive('users') }" :aria-current="isItemActive('users') ? 'page' : null">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16 20v-1.6a3.4 3.4 0 0 0-3.4-3.4H6.4A3.4 3.4 0 0 0 3 18.4V20M9.5 11.5a3.7 3.7 0 1 0 0-7.4 3.7 3.7 0 0 0 0 7.4ZM16 4.3a3.7 3.7 0 0 1 0 7.1M17 15h.6a3.4 3.4 0 0 1 3.4 3.4V20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>کاربران</span>
+        </a>
+        <a class="mobile-bottom-link" href="/requests/" @click="selectItem('approvals')" :class="{ 'is-active': isItemActive('approvals') }" :aria-current="isItemActive('approvals') ? 'page' : null">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 4h8l4 4v11.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19.5v-14A1.5 1.5 0 0 1 5.5 4H8Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 4v4.5H20M8 13l2.2 2.2L16 9.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>درخواست‌ها</span>
+        </a>
+        <a class="mobile-bottom-link" href="/reports/" @click="selectItem('reports')" :class="{ 'is-active': isItemActive('reports') }" :aria-current="isItemActive('reports') ? 'page' : null">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19.5h16M6.5 16V11M12 16V5.5M17.5 16V8.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m5 8 5.2-3.2 4.6 2.7 4.4-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>گزارش‌ها</span>
+        </a>
+      </nav>
+    </div>

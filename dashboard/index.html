@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#ffffff"><meta name="description" content="پیشخوان سامانه مدیریت سازمانی استانداری"><title>پیشخوان | سامانه مدیریت سازمانی</title>
+</head>
+<body>
+<!-- SHARED_CHROME_TOP -->
+<main class="future-content" :class="{ 'content-sidebar-collapsed': isCollapsed && isOpen, 'content-sidebar-closed': !isOpen }" x-data="dashboardController" aria-label="محتوای سامانه">
+        <div class="dashboard-page">
+          <div class="dashboard-layout">
+            <section class="dashboard-intro" aria-label="خوشامدگویی و تاریخ امروز">
+              <div class="dashboard-intro-copy">
+                <p class="dashboard-intro-kicker">سامانه مدیریت سازمانی استانداری</p>
+                <h2 class="dashboard-intro-title">سلام، مدیر سامانه</h2>
+                <p class="dashboard-intro-message">به پیشخوان خوش آمدید؛ نمایی فشرده از درخواست‌ها، برنامه‌ها و عملکرد واحدها.</p>
+                <time class="dashboard-intro-date" x-text="todayLabel" :datetime="today ? today.toISOString() : ''">در حال دریافت تاریخ…</time>
+              </div>
+              <span class="dashboard-sample-notice" role="note">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 8v4m0 4h.01M10.3 3.8 2.9 17.5a1.8 1.8 0 0 0 1.6 2.7h15a1.8 1.8 0 0 0 1.6-2.7L13.7 3.8a2 2 0 0 0-3.4 0Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                همه اعداد و ردیف‌ها نمایشی و آزمایشی‌اند
+              </span>
+            </section>
+
+            <section class="dashboard-stats" aria-label="چهار شاخص آماری نمونه">
+              <article class="dashboard-stat-card stat-blue">
+                <span class="dashboard-stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M16 20v-1.6a3.4 3.4 0 0 0-3.4-3.4H6.4A3.4 3.4 0 0 0 3 18.4V20M9.5 11.5a3.7 3.7 0 1 0 0-7.4 3.7 3.7 0 0 0 0 7.4ZM16 4.3a3.7 3.7 0 0 1 0 7.1M17 15h.6a3.4 3.4 0 0 1 3.4 3.4V20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="dashboard-stat-label">کاربران سامانه</span><strong class="dashboard-stat-value">۱٬۲۸۴</strong><span class="dashboard-stat-note">عدد نمونه</span>
+              </article>
+              <article class="dashboard-stat-card stat-indigo">
+                <span class="dashboard-stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 7v5l3 2M20.2 12a8.2 8.2 0 1 1-16.4 0 8.2 8.2 0 0 1 16.4 0Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="dashboard-stat-label">در انتظار بررسی</span><strong class="dashboard-stat-value">۳۲</strong><span class="dashboard-stat-note">عدد نمونه</span>
+              </article>
+              <article class="dashboard-stat-card stat-blue">
+                <span class="dashboard-stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="4" y="13" width="16" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7"/><path d="M8 7.5h.01M8 16.5h.01M11 7.5h5M11 16.5h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+                <span class="dashboard-stat-label">فرایندهای فعال</span><strong class="dashboard-stat-value">۱۸</strong><span class="dashboard-stat-note">عدد نمونه</span>
+              </article>
+              <article class="dashboard-stat-card stat-amber">
+                <span class="dashboard-stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5 21 19a1.2 1.2 0 0 1-1.05 1.8H4.05A1.2 1.2 0 0 1 3 19l9-15.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9v4.5M12 17h.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span>
+                <span class="dashboard-stat-label">موارد نیازمند پیگیری</span><strong class="dashboard-stat-value">۵</strong><span class="dashboard-stat-note">عدد نمونه</span>
+              </article>
+            </section>
+
+            <section class="dashboard-middle-grid" aria-label="تحلیل عملکرد واحدها و تقویم سازمانی">
+              <article class="dashboard-panel dashboard-chart-panel">
+                <div class="dashboard-panel-heading">
+                  <div class="dashboard-panel-heading-main">
+                    <span class="dashboard-section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19.5h16M6.5 16V11M12 16V5.5M17.5 16V8.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m5 8 5.2-3.2 4.6 2.7 4.4-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    <div><h2 class="dashboard-section-title">عملکرد واحدها</h2><p class="dashboard-section-subtitle">درصد وضعیت درخواست‌ها · دادهٔ نمایشی</p></div>
+                  </div>
+                  <span class="dashboard-panel-tag">تحلیل نمونه</span>
+                </div>
+                <div class="dashboard-chart-legend" aria-hidden="true">
+                  <span><i class="legend-submitted"></i>ثبت‌شده</span><span><i class="legend-completed"></i>تکمیل‌شده</span><span><i class="legend-pending"></i>در انتظار</span>
+                </div>
+                <div class="dashboard-chart" role="img" aria-label="نمودار ستونی نمایشی درصد وضعیت درخواست‌ها در واحدهای اداری، مالی، منابع انسانی، فناوری اطلاعات و برنامه‌ریزی">
+                  <div class="dashboard-chart-scale" aria-hidden="true"><span>۱۰۰٪</span><span>۷۵٪</span><span>۵۰٪</span><span>۲۵٪</span><span>۰</span></div>
+                  <div class="dashboard-chart-content">
+                    <div class="dashboard-chart-area">
+                      <div class="dashboard-chart-unit"><span class="dashboard-chart-bar bar-submitted" style="--bar-height:67%"></span><span class="dashboard-chart-bar bar-completed" style="--bar-height:54%"></span><span class="dashboard-chart-bar bar-pending" style="--bar-height:13%"></span></div>
+                      <div class="dashboard-chart-unit"><span class="dashboard-chart-bar bar-submitted" style="--bar-height:78%"></span><span class="dashboard-chart-bar bar-completed" style="--bar-height:64%"></span><span class="dashboard-chart-bar bar-pending" style="--bar-height:19%"></span></div>
+                      <div class="dashboard-chart-unit"><span class="dashboard-chart-bar bar-submitted" style="--bar-height:62%"></span><span class="dashboard-chart-bar bar-completed" style="--bar-height:56%"></span><span class="dashboard-chart-bar bar-pending" style="--bar-height:11%"></span></div>
+                      <div class="dashboard-chart-unit"><span class="dashboard-chart-bar bar-submitted" style="--bar-height:83%"></span><span class="dashboard-chart-bar bar-completed" style="--bar-height:75%"></span><span class="dashboard-chart-bar bar-pending" style="--bar-height:9%"></span></div>
+                      <div class="dashboard-chart-unit"><span class="dashboard-chart-bar bar-submitted" style="--bar-height:91%"></span><span class="dashboard-chart-bar bar-completed" style="--bar-height:83%"></span><span class="dashboard-chart-bar bar-pending" style="--bar-height:8%"></span></div>
+                    </div>
+                    <div class="dashboard-chart-labels" aria-hidden="true"><span>اداری</span><span>مالی</span><span>منابع انسانی</span><span>فناوری اطلاعات</span><span>برنامه‌ریزی</span></div>
+                  </div>
+                </div>
+                <p class="dashboard-chart-footnote">اعداد نمودار صرفاً برای نمایش شکل تحلیل درج شده‌اند.</p>
+              </article>
+
+              <article class="dashboard-panel dashboard-calendar-panel">
+                <div class="dashboard-panel-heading">
+                  <div class="dashboard-panel-heading-main">
+                    <span class="dashboard-section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="15.5" rx="2.2" stroke="currentColor" stroke-width="1.7"/><path d="M7.5 3.5v3M16.5 3.5v3M3.5 9h17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+                    <div><h2 class="dashboard-section-title">تقویم سازمانی</h2><p class="dashboard-section-subtitle">تاریخ شمسی · رویدادهای نمونه</p></div>
+                  </div>
+                </div>
+                <div class="dashboard-calendar-nav">
+                  <button type="button" @click="previousMonth()" aria-label="ماه قبل"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                  <span class="dashboard-calendar-month" x-text="calendarMonthLabel"></span>
+                  <button type="button" @click="nextMonth()" aria-label="ماه بعد"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                </div>
+                <div class="dashboard-calendar-grid dashboard-calendar-weekdays" role="row">
+                  <span class="dashboard-calendar-weekday" role="columnheader">ش</span><span class="dashboard-calendar-weekday" role="columnheader">ی</span><span class="dashboard-calendar-weekday" role="columnheader">د</span><span class="dashboard-calendar-weekday" role="columnheader">س</span><span class="dashboard-calendar-weekday" role="columnheader">چ</span><span class="dashboard-calendar-weekday" role="columnheader">پ</span><span class="dashboard-calendar-weekday" role="columnheader">ج</span>
+                </div>
+                <div class="dashboard-calendar-grid dashboard-calendar-days" role="grid" aria-label="روزهای ماه شمسی">
+                  <template x-for="cell in calendarCells" :key="cell.key">
+                    <span class="dashboard-calendar-cell">
+                      <span class="dashboard-calendar-empty" x-show="cell.empty" aria-hidden="true"></span>
+                      <button class="dashboard-calendar-day" type="button" x-show="!cell.empty" @click="selectCalendarDate(cell.key)" :class="{ 'is-today': cell.isToday, 'is-selected': cell.isSelected }" :aria-current="cell.isToday ? 'date' : null" :aria-pressed="cell.isSelected" :aria-label="'روز ' + cell.day"><span x-text="cell.day"></span><i class="dashboard-calendar-dot" x-show="cell.hasEvent" aria-hidden="true"></i></button>
+                    </span>
+                  </template>
+                </div>
+                <div class="dashboard-events">
+                  <h3 class="dashboard-events-heading">برنامه‌های این روز</h3>
+                  <template x-for="event in selectedEvents" :key="event.dateKey + event.title">
+                    <div class="dashboard-event">
+                      <span class="dashboard-event-dot" aria-hidden="true"></span>
+                      <div class="dashboard-event-copy"><div class="dashboard-event-topline"><p class="dashboard-event-title" x-text="event.title"></p><span class="dashboard-event-date" x-text="event.kind"></span></div><p class="dashboard-event-meta"><span x-text="event.dateLabel"></span> · <span x-text="event.time"></span> · رویداد نمایشی</p></div>
+                    </div>
+                  </template>
+                  <p class="dashboard-no-events" x-show="selectedEvents.length === 0">برای این روز رویداد نمونه‌ای درج نشده است.</p>
+                </div>
+              </article>
+            </section>
+
+            <section class="dashboard-lower-grid" aria-label="آخرین درخواست‌های نمونه، دسترسی سریع و فعالیت‌های اخیر">
+              <article class="dashboard-panel dashboard-requests-panel">
+                <div class="dashboard-panel-heading">
+                  <div class="dashboard-panel-heading-main">
+                    <span class="dashboard-section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 4h8l4 4v11.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19.5v-14A1.5 1.5 0 0 1 5.5 4H8Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 4v4.5H20M8 12h8M8 15.5h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+                    <div><h2 class="dashboard-section-title">آخرین درخواست‌ها</h2><p class="dashboard-section-subtitle">جدول آزمایشی؛ دادهٔ واقعی سامانه نیست</p></div>
+                  </div>
+                  <a class="dashboard-text-link" href="/requests/" @click="navigateTo('approvals')">مشاهده همه</a>
+                </div>
+                <div class="dashboard-table-wrap" tabindex="0" role="region" aria-label="جدول درخواست‌ها؛ برای مشاهدهٔ ستون‌های بیشتر افقی پیمایش کنید">
+                  <table class="dashboard-table">
+                    <thead><tr><th scope="col">شماره نمونه</th><th scope="col">عنوان درخواست</th><th scope="col">واحد مربوطه</th><th scope="col">ثبت‌کننده</th><th scope="col">تاریخ نمونه</th><th scope="col">وضعیت نمونه</th></tr></thead>
+                    <tbody>
+                      <tr><td><span class="dashboard-request-id">نمونه-۰۱</span></td><td>تأمین تجهیزات اداری</td><td>واحد مالی</td><td>کاربر نمونه ۱</td><td>۱۴۰۵/۰۸/۲۳</td><td><span class="dashboard-status status-pending">در انتظار بررسی</span></td></tr>
+                      <tr><td><span class="dashboard-request-id">نمونه-۰۲</span></td><td>درخواست مرخصی</td><td>منابع انسانی</td><td>کاربر نمونه ۲</td><td>۱۴۰۵/۰۸/۲۲</td><td><span class="dashboard-status status-progress">در حال انجام</span></td></tr>
+                      <tr><td><span class="dashboard-request-id">نمونه-۰۳</span></td><td>اصلاح چارت سازمانی</td><td>واحد برنامه‌ریزی</td><td>کاربر نمونه ۳</td><td>۱۴۰۵/۰۸/۲۱</td><td><span class="dashboard-status status-approved">تأیید نمونه</span></td></tr>
+                      <tr><td><span class="dashboard-request-id">نمونه-۰۴</span></td><td>دسترسی به سامانه</td><td>فناوری اطلاعات</td><td>کاربر نمونه ۴</td><td>۱۴۰۵/۰۸/۲۰</td><td><span class="dashboard-status status-rejected">رد نمونه</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </article>
+
+              <article class="dashboard-panel dashboard-quick-panel">
+                <div class="dashboard-panel-heading">
+                  <div class="dashboard-panel-heading-main"><span class="dashboard-section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m13.5 2.8-8 10h5.8l-.8 8.4 8-10h-5.8l.8-8.4Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><h2 class="dashboard-section-title">دسترسی سریع</h2><p class="dashboard-section-subtitle">میانبر به بخش‌ها</p></div></div>
+                </div>
+                <div class="dashboard-quick-grid">
+                  <a class="dashboard-quick-link" href="/users/list/" @click="navigateTo('users')"><span class="dashboard-quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M16 20v-1.6a3.4 3.4 0 0 0-3.4-3.4H6.4A3.4 3.4 0 0 0 3 18.4V20M9.5 11.5a3.7 3.7 0 1 0 0-7.4 3.7 3.7 0 0 0 0 7.4ZM16 4.3a3.7 3.7 0 0 1 0 7.1M17 15h.6a3.4 3.4 0 0 1 3.4 3.4V20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="dashboard-quick-label">مدیریت کاربران</span></a>
+                  <a class="dashboard-quick-link" href="#processes-define" @click="navigateTo('processes-define')"><span class="dashboard-quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4" width="6" height="6" rx="1.2" stroke="currentColor" stroke-width="1.7"/><rect x="14.5" y="14" width="6" height="6" rx="1.2" stroke="currentColor" stroke-width="1.7"/><path d="M9.5 7h4a2 2 0 0 1 2 2v5M14.5 17h-4a2 2 0 0 1-2-2v-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="dashboard-quick-label">تعریف فرایند</span></a>
+                  <a class="dashboard-quick-link" href="/requests/" @click="navigateTo('approvals')"><span class="dashboard-quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 4h8l4 4v11.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19.5v-14A1.5 1.5 0 0 1 5.5 4H8Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 4v4.5H20M8 13l2.2 2.2L16 9.5M8 18h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="dashboard-quick-label">بررسی درخواست‌ها</span></a>
+                  <a class="dashboard-quick-link" href="/reports/" @click="navigateTo('reports')"><span class="dashboard-quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19.5h16M6.5 16V11M12 16V5.5M17.5 16V8.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m5 8 5.2-3.2 4.6 2.7 4.4-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="dashboard-quick-label">گزارش‌گیری</span></a>
+                </div>
+              </article>
+
+              <article class="dashboard-panel dashboard-activity-panel">
+                <div class="dashboard-panel-heading">
+                  <div class="dashboard-panel-heading-main"><span class="dashboard-section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM5 20v-1.2a4.8 4.8 0 0 1 4.8-4.8h4.4a4.8 4.8 0 0 1 4.8 4.8V20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><div><h2 class="dashboard-section-title">فعالیت‌های اخیر</h2><p class="dashboard-section-subtitle">نمونه‌های نمایشی</p></div></div>
+                </div>
+                <ul class="dashboard-activity-list">
+                  <li class="dashboard-activity-item"><span class="dashboard-activity-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M16 20v-1.6a3.4 3.4 0 0 0-3.4-3.4H6.4A3.4 3.4 0 0 0 3 18.4V20M9.5 11.5a3.7 3.7 0 1 0 0-7.4 3.7 3.7 0 0 0 0 7.4M18 8v6M15 11h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><p class="dashboard-activity-title">ثبت کاربر نمونه</p><p class="dashboard-activity-detail">فعالیت آزمایشی سامانه</p></div><time class="dashboard-activity-time">۱۰:۳۵</time></li>
+                  <li class="dashboard-activity-item"><span class="dashboard-activity-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19.5h16M6.5 16V11M12 16V5.5M17.5 16V8.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="m5 8 5.2-3.2 4.6 2.7 4.4-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><p class="dashboard-activity-title">به‌روزرسانی سمت</p><p class="dashboard-activity-detail">رویداد نمونه</p></div><time class="dashboard-activity-time">۱۰:۱۰</time></li>
+                  <li class="dashboard-activity-item"><span class="dashboard-activity-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 4h8l4 4v11.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19.5v-14A1.5 1.5 0 0 1 5.5 4H8Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 4v4.5H20M8 13l2.2 2.2L16 9.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><p class="dashboard-activity-title">بررسی درخواست نمونه</p><p class="dashboard-activity-detail">مرحلهٔ آزمایشی گردش کار</p></div><time class="dashboard-activity-time">دیروز</time></li>
+                  <li class="dashboard-activity-item"><span class="dashboard-activity-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4" width="6" height="6" rx="1.2" stroke="currentColor" stroke-width="1.7"/><rect x="14.5" y="14" width="6" height="6" rx="1.2" stroke="currentColor" stroke-width="1.7"/><path d="M9.5 7h4a2 2 0 0 1 2 2v5M14.5 17h-4a2 2 0 0 1-2-2v-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><div><p class="dashboard-activity-title">ایجاد فرایند نمونه</p><p class="dashboard-activity-detail">دادهٔ نمایشی پیشخوان</p></div><time class="dashboard-activity-time">دیروز</time></li>
+                </ul>
+              </article>
+            </section>
+          </div>
+        </div>
+
+</main>
+<!-- SHARED_CHROME_BOTTOM -->
+<script type="module" src="/src/main.js"></script>
+</body></html>

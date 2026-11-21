@@ -1,0 +1,15 @@
+import Alpine from 'alpinejs';
+import './auth.js';
+import './tailwind.css';
+import './styles.css';
+import './header.css';
+import './dashboard.css';
+import { registerHeader } from './header.js';
+import { registerSidebar } from './sidebar.js';
+import { registerDashboard } from './dashboard.js';
+registerSidebar(Alpine);
+registerHeader(Alpine);
+registerDashboard(Alpine);
+window.Alpine = Alpine;
+Alpine.start();
+import './page-interactions.js';

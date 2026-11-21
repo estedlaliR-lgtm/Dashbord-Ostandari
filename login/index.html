@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eef5ff">
+  <meta name="description" content="ورود به سامانه مدیریت شبکه دولت استانداری مازندران">
+  <title>ورود | سامانه مدیریت شبکه دولت</title>
+</head>
+<body class="login-page">
+  <main class="login-shell" x-data="loginController" aria-labelledby="login-title">
+    <section class="login-artboard" aria-label="ورود به سامانه مدیریت شبکه دولت">
+      <div class="login-photo-area" aria-hidden="true">
+        <div class="login-building"></div>
+        <div class="login-building-overlay"></div>
+        <img class="login-photo-ornament" src="/src/assets/login/ornament-photo.svg" alt="">
+      </div>
+      <div class="login-curve-stack" aria-hidden="true">
+        <img class="login-curve login-curve-1" src="/src/assets/login/curve-light-blue.svg" alt="">
+        <img class="login-curve login-curve-2" src="/src/assets/login/curve-navy.svg" alt="">
+        <img class="login-curve login-curve-3" src="/src/assets/login/curve-blue.svg" alt="">
+        <img class="login-curve login-curve-4" src="/src/assets/login/curve-orange.svg" alt="">
+        <img class="login-curve login-curve-5" src="/src/assets/login/curve-peach.svg" alt="">
+        <img class="login-curve login-curve-6" src="/src/assets/login/curve-white.svg" alt="">
+      </div>
+
+      <section class="login-panel">
+        <img class="login-panel-ornament login-panel-ornament-top" src="/src/assets/login/ornament-top-right.svg" alt="">
+        <img class="login-panel-ornament login-panel-ornament-bottom" src="/src/assets/login/ornament-lower.svg" alt="">
+
+        <div class="login-panel-content">
+          <header class="login-brand">
+            <img class="login-emblem" src="/src/assets/login/emblem.svg" alt="نشان جمهوری اسلامی ایران و عنوان سازمان">
+            <div class="login-brand-rule" aria-hidden="true"></div>
+          </header>
+
+          <form class="login-form" @submit.prevent="submitLogin" novalidate>
+            <h1 id="login-title" class="login-title">سامانه مدیریت شبکه دولت</h1>
+            <label class="login-phone-field" :class="{ 'is-invalid': hasError }">
+              <span class="sr-only">شماره همراه</span>
+              <svg class="login-phone-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M7.2 4.5 9.5 4a1.4 1.4 0 0 1 1.6.8l1.1 2.7a1.4 1.4 0 0 1-.3 1.5l-1.3 1.3a11.8 11.8 0 0 0 4.1 4.1l1.3-1.3a1.4 1.4 0 0 1 1.5-.3l2.7 1.1a1.4 1.4 0 0 1 .8 1.6l-.5 2.3a1.8 1.8 0 0 1-1.8 1.4C10.9 19.2 4.8 13.1 4.8 5.9A1.8 1.8 0 0 1 6.2 4.1Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <input x-model="phone" @input="clearError" type="tel" inputmode="numeric" autocomplete="tel" maxlength="11" placeholder="شماره همراه خود را وارد کنید" aria-label="شماره همراه" :aria-invalid="hasError">
+            </label>
+            <p class="login-error" x-show="hasError" x-text="errorMessage" aria-live="polite"></p>
+            <p class="login-feedback" x-show="isValid" x-text="successMessage" aria-live="polite"></p>
+            <button class="login-submit" type="submit">
+              <span>ورود</span>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </form>
+
+          <p class="login-organization-copy">مدیریت فناوری اطلاعات، امنیت فضای مجازی و شبکه دولت<br>استانداری مازندران</p>
+          <footer class="login-credit">
+            <span>طراحی و توسعه یافته توسط</span>
+            <a href="https://irancompile.com/" target="_blank" rel="noopener noreferrer">شرکت مهندسی صدرا رایانه نوین طبرستان</a>
+          </footer>
+        </div>
+      </section>
+    </section>
+  </main>
+  <script type="module" src="/src/login.js"></script>
+</body>
+</html>

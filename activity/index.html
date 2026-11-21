@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#ffffff"><meta name="description" content="سوابق فعالیت کاربران سامانه مدیریت سازمانی استانداری"><title>سوابق فعالیت کاربران | سامانه مدیریت سازمانی</title>
+</head>
+<body>
+<!-- SHARED_CHROME_TOP -->
+<main class="future-content" :class="{ 'content-sidebar-collapsed': isCollapsed && isOpen, 'content-sidebar-closed': !isOpen }" x-data="dashboardController" aria-label="محتوای سامانه">
+<section class="application-page" aria-labelledby="application-page-title"><header class="application-page-intro"><p class="application-page-kicker">سامانه مدیریت سازمانی استانداری</p><h2 id="application-page-title" class="application-page-title">سوابق فعالیت کاربران</h2><p class="application-page-summary">رویدادهای ثبت‌شده و فعالیت کاربران سامانه.</p></header><section class="data-card"><div class="data-toolbar"><label class="page-search"><span>جست‌وجو</span><input type="search" data-table-search placeholder="جست‌وجو در فهرست…"></label><label class="filter-control"><span>وضعیت</span><select data-status-filter><option value="">همه وضعیت‌ها</option><option>فعال</option><option>در انتظار</option><option>در حال بررسی</option><option>تأییدشده</option><option>غیرفعال</option><option>پیش‌نویس</option></select></label><button class="page-button page-button-quiet" type="button" data-reset>پاک‌کردن فیلتر</button><span class="toolbar-spacer"></span><button class="page-button" type="button" data-export>دریافت CSV</button></div><div class="table-scroll"><table class="records-table"><thead><tr><th>کاربر</th><th>رویداد</th><th>جزئیات</th><th>نشانی IP</th><th>زمان</th></tr></thead><tbody><tr><td>سارا احمدی</td><td>ورود موفق</td><td>ورود به سامانه</td><td>192.168.1.24</td><td><span class="status-pill">امروز، ۱۰:۳۲</span></td></tr><tr><td>علی رضایی</td><td>ویرایش درخواست</td><td>بروزرسانی REQ-۱۴۰۵-۰۹۸</td><td>192.168.1.31</td><td><span class="status-pill">امروز، ۰۹:۵۸</span></td></tr><tr><td>مدیر سیستم</td><td>افزودن کاربر</td><td>ایجاد حساب کاربری جدید</td><td>192.168.1.10</td><td><span class="status-pill">دیروز، ۱۵:۱۴</span></td></tr></tbody></table></div><div class="table-footer"><span data-result-count>نمایش 3 مورد نمونه</span><div class="pagination"><button type="button" aria-label="صفحه قبل">‹</button><button class="selected" type="button">۱</button><button type="button" aria-label="صفحه بعد">›</button></div></div></section><p class="application-page-note" role="note">نسخه نمایشی — اطلاعات نمونه هستند و تغییری در پایگاه داده ایجاد نمی‌شود.</p></section>
+</main>
+<!-- SHARED_CHROME_BOTTOM -->
+<script type="module" src="/src/main.js"></script>
+</body></html>

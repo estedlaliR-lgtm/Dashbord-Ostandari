@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#ffffff"><meta name="description" content="تنظیمات سامانه مدیریت سازمانی استانداری"><title>تنظیمات | سامانه مدیریت سازمانی</title>
+</head>
+<body>
+<!-- SHARED_CHROME_TOP -->
+<main class="future-content" :class="{ 'content-sidebar-collapsed': isCollapsed && isOpen, 'content-sidebar-closed': !isOpen }" x-data="dashboardController" aria-label="محتوای سامانه">
+<section class="application-page" aria-labelledby="application-page-title"><header class="application-page-intro"><p class="application-page-kicker">سامانه مدیریت سازمانی استانداری</p><h2 id="application-page-title" class="application-page-title">تنظیمات</h2><p class="application-page-summary">مدیریت ترجیحات و تنظیمات عمومی سامانه.</p></header><form class="data-card standard-form" data-demo-form><h3 class="card-title">تنظیمات عمومی</h3><div class="form-grid"><label class="form-field"><span>نام سامانه</span><input type="text" placeholder=""></label><label class="form-field"><span>نام سازمان</span><input type="text" placeholder=""></label><label class="form-field"><span>ایمیل پشتیبانی</span><input type="email" placeholder=""></label><label class="form-field"><span>منطقه زمانی</span><select><option>انتخاب کنید</option><option>مدیریت کل</option><option>منابع انسانی</option><option>امور مالی</option><option>فناوری اطلاعات</option></select></label></div><div class="settings-options"><label><input type="checkbox" checked> دریافت اعلان‌های سامانه</label><label><input type="checkbox" checked> نمایش تأیید پیش از عملیات</label></div><div class="form-actions"><button class="page-button" type="submit">ذخیره تنظیمات</button><span class="form-feedback" aria-live="polite"></span></div></form><p class="application-page-note" role="note">نسخه نمایشی — اطلاعات نمونه هستند و تغییری در پایگاه داده ایجاد نمی‌شود.</p></section>
+</main>
+<!-- SHARED_CHROME_BOTTOM -->
+<script type="module" src="/src/main.js"></script>
+</body></html>

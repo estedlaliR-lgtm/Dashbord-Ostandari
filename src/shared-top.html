@@ -1,0 +1,183 @@
+    <div class="app-shell" x-data="sidebarController" @keydown.window.escape="closeMenu(); closeOnMobile()" @toggle-sidebar="toggleSidebar()">
+      <div class="mobile-backdrop" x-cloak x-show="isOpen" x-transition.opacity.duration.180ms @click="closeSidebar()" aria-hidden="true"></div>
+
+        <header class="dashboard-header" x-data="headerController" :class="{ 'header-sidebar-collapsed': sidebarIsCollapsed && sidebarIsOpen, 'header-sidebar-closed': !sidebarIsOpen }">
+          <h1 class="header-page-title" x-text="pageTitle"></h1>
+          <div class="header-actions" role="group" aria-label="ابزارهای هدر">
+            <div class="header-profile-display">
+              <span class="header-avatar" aria-hidden="true">م</span>
+              <span class="header-profile-name">مدیر سیستم</span>
+            </div>
+
+            <span class="header-notification-icon" role="img" aria-label="اعلان‌ها" title="اعلان‌ها">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-2.5 7.5-2.5 9h17C20.5 16.5 18 16 18 9ZM10 21h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+
+            <label class="header-search" aria-label="جستجو در سامانه">
+              <svg class="header-search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3" stroke="currentColor" stroke-width="1.7"/><path d="m15.5 15.5 4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              <input class="header-search-input" type="search" x-model="searchQuery" placeholder="جستجو در سامانه" autocomplete="off" />
+            </label>
+
+            <button class="header-icon-button" type="button" @click="toggleTheme()" :aria-label="isDark ? 'فعال‌کردن حالت روشن' : 'فعال‌کردن حالت تاریک'" :title="isDark ? 'حالت روشن' : 'حالت تاریک'" :aria-pressed="isDark">
+              <svg x-show="!isDark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 15.2A8.3 8.3 0 0 1 8.8 3.8 8.6 8.6 0 1 0 20.2 15.2Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg x-show="isDark" x-cloak viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3.8" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2.5 12h2m15 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <button class="header-menu-toggle" type="button" @click="$dispatch('toggle-sidebar')" :aria-expanded="sidebarIsOpen" aria-controls="sidebar-navigation-panel" aria-label="باز و بسته‌کردن منوی اصلی" title="منوی اصلی">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+        </header>
+
+      <aside
+        id="sidebar-navigation-panel"
+        class="sidebar"
+        x-cloak
+        :class="{ 'sidebar-is-collapsed': isCollapsed }"
+        :data-open="isOpen ? 'true' : 'false'"
+        :aria-hidden="!isOpen"
+        aria-label="منوی کناری سامانه مدیریت سازمانی"
+      >
+        <header class="sidebar-header flex items-center justify-between gap-3">
+          <a class="brand flex min-w-0 items-center gap-3" href="/dashboard/" aria-label="سامانه مدیریت سازمانی استانداری">
+            <span class="brand-mark flex shrink-0 items-center justify-center" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none" class="brand-logo">
+                <path d="M20 4.5 34 12.5v15L20 35.5 6 27.5v-15L20 4.5Z" fill="currentColor" fill-opacity=".12" />
+                <path d="M12.5 25.5V15.2L20 10.8l7.5 4.4v10.3M16.2 25.5v-6.8h7.6v6.8M9.4 29.1h21.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M20 10.8v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span class="brand-copy min-w-0">
+              <span class="brand-title block truncate">سامانه مدیریت سازمانی</span>
+              <span class="brand-subtitle block">استانداری</span>
+            </span>
+          </a>
+          <button class="icon-button collapse-button inline-flex shrink-0 items-center justify-center" type="button" @click="isMobileViewport ? closeSidebar() : toggleCollapsed()" :aria-label="isMobileViewport ? 'بستن منوی کناری' : (isCollapsed ? 'باز کردن برچسب‌های منو' : 'جمع کردن منو به حالت آیکون')" :title="isMobileViewport ? 'بستن منوی کناری' : (isCollapsed ? 'باز کردن برچسب‌های منو' : 'جمع کردن منو به حالت آیکون')">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="h-5 w-5">
+              <path d="m14.5 5-7 7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </header>
+
+        <div class="sidebar-divider" aria-hidden="true"></div>
+
+        <nav class="sidebar-navigation" aria-label="منوی سامانه">
+          <section class="nav-group">
+            <button class="nav-section-heading" type="button" @click="toggleMenu('main')" :aria-expanded="isGroupOpen('main')" aria-controls="group-main">
+              <span class="nav-section-title">منوی اصلی</span>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="group-chevron" :class="{ 'is-rotated': !isGroupOpen('main') }"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+            <div class="sidebar-group-collapse" :class="{ 'is-expanded': isGroupOpen('main') }" x-show="isGroupOpen('main')" x-transition.opacity.duration.420ms x-cloak :aria-hidden="!isGroupOpen('main')" :inert="!isGroupOpen('main')"><ul id="group-main" class="nav-list" role="list">
+              <li><a class="nav-link" href="/dashboard/" @click="selectItem('dashboard')" :class="{ 'is-active': activeItem === 'dashboard' }" :aria-current="activeItem === 'dashboard' ? 'page' : null" title="پیشخوان">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="nav-icon"><path d="m3.8 10.5 8.2-7 8.2 7v9.2a1.5 1.5 0 0 1-1.5 1.5h-13a1.5 1.5 0 0 1-1.5-1.5v-9.2Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 21v-7h6v7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nav-label">پیشخوان</span>
+              </a></li>
+            </ul></div>
+          </section>
+
+          <div class="nav-divider" aria-hidden="true"></div>
+
+          <section class="nav-group">
+            <button class="nav-section-heading" type="button" @click="toggleMenu('organization')" :aria-expanded="isGroupOpen('organization')" aria-controls="group-organization">
+              <span class="nav-section-title">مدیریت سازمان</span>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="group-chevron" :class="{ 'is-rotated': !isGroupOpen('organization') }"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+            <div class="sidebar-group-collapse" :class="{ 'is-expanded': isGroupOpen('organization') }" x-show="isGroupOpen('organization')" x-transition.opacity.duration.420ms x-cloak :aria-hidden="!isGroupOpen('organization')" :inert="!isGroupOpen('organization')"><ul id="group-organization" class="nav-list" role="list">
+              <li class="nav-item-flyout" :class="{ 'is-active': isItemActive('users'), 'is-open': openMenu === 'users' }">
+                <a class="nav-link has-flyout" href="#" @click.prevent="toggleMenu('users')" :aria-expanded="openMenu === 'users'" aria-controls="submenu-users" :class="{ 'is-active': activeItem.startsWith('users-') }" title="مدیریت کاربران">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="nav-icon"><path d="M16 20v-1.7a3.3 3.3 0 0 0-3.3-3.3H6.3A3.3 3.3 0 0 0 3 18.3V20M9.5 11.2a3.6 3.6 0 1 0 0-7.2 3.6 3.6 0 0 0 0 7.2ZM16 4.2a3.6 3.6 0 0 1 0 7M17 15h.7a3.3 3.3 0 0 1 3.3 3.3V20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nav-label">مدیریت کاربران</span>
+              </a>
+                <button class="nav-flyout-toggle" type="button" @click.stop="toggleMenu('users')" :aria-expanded="openMenu === 'users'" aria-controls="submenu-users" aria-label="زیرمنوی مدیریت کاربران" title="زیرمنوی مدیریت کاربران">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div id="submenu-users" class="sidebar-submenu-collapse" :class="{ 'is-expanded': openMenu === 'users' }" x-show="openMenu === 'users'" x-transition.opacity.duration.420ms x-cloak :aria-hidden="openMenu !== 'users'" :inert="openMenu !== 'users'">
+                  <ul class="sidebar-flyout-list" role="list">
+                    <template x-for="item in flyoutMenus.users.items" :key="item.id">
+                      <li><a class="sidebar-flyout-link" :href="item.href" @click="selectItem(item.id)" :class="{ 'is-active': activeItem === item.id }" :aria-current="activeItem === item.id ? 'page' : null"><span x-text="item.label"></span></a></li>
+                    </template>
+                  </ul>
+                </div>
+              </li>
+              <li><a class="nav-link" href="/positions/" @click="selectItem('positions')" :class="{ 'is-active': activeItem === 'positions' }" :aria-current="activeItem === 'positions' ? 'page' : null" title="مدیریت سمت‌ها">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="nav-icon"><path d="M8 5.5h8M9.5 5.5V4.2A1.2 1.2 0 0 1 10.7 3h2.6a1.2 1.2 0 0 1 1.2 1.2v1.3M5 7h14a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 19 20H5a1.5 1.5 0 0 1-1.5-1.5v-10A1.5 1.5 0 0 1 5 7Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.8 11.5h16.4M10 11.5v1.4h4v-1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nav-label">مدیریت سمت‌ها</span>
+              </a></li>
+              <li class="nav-item-flyout" :class="{ 'is-active': isItemActive('units'), 'is-open': openMenu === 'units' }">
+                <a class="nav-link has-flyout" href="#" @click.prevent="toggleMenu('units')" :aria-expanded="openMenu === 'units'" aria-controls="submenu-units" :class="{ 'is-active': activeItem.startsWith('units-') }" title="واحدهای سازمانی">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="nav-icon"><path d="M4 20h16M6 20V8l6-4 6 4v12M9 11h.01M15 11h.01M9 15h.01M15 15h.01M11 20v-3h2v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nav-label">واحدهای سازمانی</span>
+              </a>
+                <button class="nav-flyout-toggle" type="button" @click.stop="toggleMenu('units')" :aria-expanded="openMenu === 'units'" aria-controls="submenu-units" aria-label="زیرمنوی واحدهای سازمانی" title="زیرمنوی واحدهای سازمانی">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div id="submenu-units" class="sidebar-submenu-collapse" :class="{ 'is-expanded': openMenu === 'units' }" x-show="openMenu === 'units'" x-transition.opacity.duration.420ms x-cloak :aria-hidden="openMenu !== 'units'" :inert="openMenu !== 'units'">
+                  <ul class="sidebar-flyout-list" role="list">
+                    <template x-for="item in flyoutMenus.units.items" :key="item.id">
+                      <li><a class="sidebar-flyout-link" :href="item.href" @click="selectItem(item.id)" :class="{ 'is-active': activeItem === item.id }" :aria-current="activeItem === item.id ? 'page' : null"><span x-text="item.label"></span></a></li>
+                    </template>
+                  </ul>
+                </div>
+              </li>
+            </ul></div>
+          </section>
+
+          <div class="nav-divider" aria-hidden="true"></div>
+
+          <section class="nav-group">
+            <button class="nav-section-heading" type="button" @click="toggleMenu('workflow')" :aria-expanded="isGroupOpen('workflow')" aria-controls="group-workflow">
+              <span class="nav-section-title">گردش کار و نظارت</span>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="group-chevron" :class="{ 'is-rotated': !isGroupOpen('workflow') }"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+            <div class="sidebar-group-collapse" :class="{ 'is-expanded': isGroupOpen('workflow') }" x-show="isGroupOpen('workflow')" x-transition.opacity.duration.420ms x-cloak :aria-hidden="!isGroupOpen('workflow')" :inert="!isGroupOpen('workflow')"><ul id="group-workflow" class="nav-list" role="list">
+              <li class="nav-item-flyout" :class="{ 'is-active': isItemActive('processes'), 'is-open': openMenu === 'processes' }">
+                <a class="nav-link has-flyout" href="#" @click.prevent="toggleMenu('processes')" :aria-expanded="openMenu === 'processes'" aria-controls="submenu-processes" :class="{ 'is-active': activeItem.startsWith('processes-') }" title="مدیریت فرایندها">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="nav-icon"><rect x="3.5" y="4" width="6" height="6" rx="1.2" stroke="currentColor" stroke-width="1.7"/><rect x="14.5" y="14" width="6" height="6" rx="1.2" stroke="currentColor" stroke-width="1.7"/><path d="M9.5 7h4a2 2 0 0 1 2 2v5M14.5 17h-4a2 2 0 0 1-2-2v-5M6.5 7h.01M17.5 17h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="nav-label">مدیریت فرایندها</span>
+              </a>
+                <button class="nav-flyout-toggle" type="button" @click.stop="toggleMenu('processes')" :aria-expanded="openMenu === 'processes'" aria-controls="submenu-processes" aria-label="زیرمنوی مدیریت فرایندها" title="زیرمنوی مدیریت فرایندها">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div id="submenu-processes" class="sidebar-submenu-collapse" :class="{ 'is-expanded': openMenu === 'processes' }" x-show="openMenu === 'processes'" x-transition.opacity.duration.420ms x-cloak :aria-hidden="openMenu !== 'processes'" :inert="openMenu !== 'processes'">
+                  <ul class="sidebar-flyout-list" role="list">
+                    <template x-for="item in flyoutMenus.processes.items" :key="item.id">
+                      <li><a class="sidebar-flyout-link" :href="item.href" @click="selectItem(item.id)" :class="{ 'is-active': activeItem === item.id }" :aria-current="activeItem === item.id ? 'page' : null"><span x-text="item.label"></span></a></li>
+                    </template>
+                  </ul>
+                </div>
+              </li>
+              <li><a class="nav-link" href="/requests/" @click="selectItem('approvals')" :class="{ 'is-active': activeItem === 'approvals' }" :aria-current="activeItem === 'approvals' ? 'page' : null" title="وضعیت درخواست‌ها">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="nav-icon"><path d="M8 4h8l4 4v11.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19.5v-14A1.5 1.5 0 0 1 5.5 4H8Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 4v4.5H20M8 13l2.2 2.2L16 9.5M8 18h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nav-label"> وضعیت درخواست ها </span>
+              </a></li>
+              <li><a class="nav-link" href="/reports/" @click="selectItem('reports')" :class="{ 'is-active': activeItem === 'reports' }" :aria-current="activeItem === 'reports' ? 'page' : null" title="گزارش‌گیری">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="nav-icon"><path d="M4 19.5h16M6.5 16V11M12 16V5.5M17.5 16V8.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m5 8 5.2-3.2 4.6 2.7 4.4-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nav-label">گزارش‌گیری</span>
+              </a></li>
+              <li><a class="nav-link" href="/activity/" @click="selectItem('activity-log')" :class="{ 'is-active': activeItem === 'activity-log' }" :aria-current="activeItem === 'activity-log' ? 'page' : null" title="سوابق فعالیت کاربران">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="nav-icon"><path d="M8 4h8l3.5 3.5v11A1.5 1.5 0 0 1 18 20H6a1.5 1.5 0 0 1-1.5-1.5v-13A1.5 1.5 0 0 1 6 4h2ZM15.5 4v4H20M8 12h8M8 15.5h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nav-label">سوابق فعالیت کاربران</span>
+              </a></li>
+            </ul></div>
+          </section>
+
+          <div class="nav-divider" aria-hidden="true"></div>
+
+          <section class="nav-group">
+            <button class="nav-section-heading" type="button" @click="toggleMenu('system')" :aria-expanded="isGroupOpen('system')" aria-controls="group-system">
+              <span class="nav-section-title">سیستم</span>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="group-chevron" :class="{ 'is-rotated': !isGroupOpen('system') }"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+            <div class="sidebar-group-collapse" :class="{ 'is-expanded': isGroupOpen('system') }" x-show="isGroupOpen('system')" x-transition.opacity.duration.420ms x-cloak :aria-hidden="!isGroupOpen('system')" :inert="!isGroupOpen('system')"><ul id="group-system" class="nav-list" role="list">
+              <li><a class="nav-link" href="/settings/" @click="selectItem('settings')" :class="{ 'is-active': activeItem === 'settings' }" :aria-current="activeItem === 'settings' ? 'page' : null" title="تنظیمات">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="nav-icon"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z" stroke="currentColor" stroke-width="1.7"/><path d="m19.4 13.6 1.1.8-1.5 2.6-1.3-.5a7.8 7.8 0 0 1-1.6.9l-.2 1.4h-3l-.2-1.4a7.8 7.8 0 0 1-1.6-.9l-1.3.5-1.5-2.6 1.1-.8a7.6 7.6 0 0 1 0-1.8l-1.1-.8 1.5-2.6 1.3.5a7.8 7.8 0 0 1 1.6-.9l.2-1.4h3l.2 1.4a7.8 7.8 0 0 1 1.6.9l1.3-.5 1.5 2.6-1.1.8a7.6 7.6 0 0 1 0 1.8Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-1.5 0)"/></svg><span class="nav-label">تنظیمات</span>
+              </a></li>
+            </ul></div>
+          </section>
+        </nav>
+
+        <footer class="sidebar-footer">
+          <div class="nav-divider" aria-hidden="true"></div>
+          <ul class="nav-list" role="list">
+            <li><a class="nav-link" href="/settings/" @click="selectItem('support')" :class="{ 'is-active': activeItem === 'support' }" :aria-current="activeItem === 'support' ? 'page' : null" title="پشتیبانی">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="nav-icon"><path d="M5 13v-1a7 7 0 0 1 14 0v1M5 13h2.5v5H7a2 2 0 0 1-2-2v-3ZM19 13h-2.5v5H17a2 2 0 0 0 2-2v-3ZM16.5 19c-.8 1.2-2.2 1.8-4.5 1.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nav-label">پشتیبانی</span>
+            </a></li>
+            <li><a class="nav-link logout-link" href="/dashboard/" @click="selectItem('logout')" :class="{ 'is-active': activeItem === 'logout' }" :aria-current="activeItem === 'logout' ? 'page' : null" title="خروج از حساب">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="nav-icon"><path d="M10 4H5.5A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20H10M14 16l4-4-4-4M18 12H9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nav-label">خروج از حساب</span>
+            </a></li>
+          </ul>
+        </footer>
+      </aside>
+
+
