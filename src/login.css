@@ -138,3 +138,101 @@ button { border: 0; }
 .login-code-fields input:focus { border-color: #14589d; box-shadow: 0 0 0 2px rgba(20, 88, 157, .10); }
 .login-code-message { margin-top: 8px; }
 .login-verification-form .login-submit { margin-top: 18px; }
+
+
+/* Mobile/tablet composition from the supplied Figma/PDF reference.
+   The desktop artboard above remains unchanged. */
+.login-mobile-art { display: none; }
+
+@media (max-width: 1100px) {
+  :root { --login-scale: 1; }
+  body.login-page {
+    min-height: 100dvh;
+    height: auto;
+    padding: 16px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: #f8fbff;
+  }
+  .login-shell {
+    width: min(100%, 400px);
+    height: auto;
+    min-height: 0;
+    zoom: 1;
+  }
+  .login-artboard {
+    width: 100%;
+    height: auto;
+    min-height: 780px;
+    aspect-ratio: 400 / 869;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 34px;
+    box-shadow: 0 10px 28px rgba(41, 52, 112, .24), 0 0 28px rgba(104, 155, 214, .22);
+    background: linear-gradient(180deg, #f7fbff 0%, #edf5ff 100%);
+  }
+  .login-photo-area,
+  .login-curve-stack,
+  .login-panel-ornament { display: none; }
+  .login-mobile-art { display: block; position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+  .login-mobile-photo,
+  .login-mobile-photo-shadow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: min(315px, 79vw);
+    background: center top / 100% 100% no-repeat;
+  }
+  .login-mobile-photo { background-image: url('/src/assets/login/mobile/building-mobile.svg'); z-index: 1; }
+  .login-mobile-photo-shadow { background-image: url('/src/assets/login/mobile/building-shadow.svg'); z-index: 2; }
+  /* The five supplied background SVGs share a common bottom edge in the reference. */
+  .login-mobile-curves { position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; overflow: hidden; }
+  .login-mobile-curves img { position: absolute; left: 0; bottom: 0; top: auto; width: 100%; height: auto; max-width: none; }
+  .login-mobile-right-ornament { position: absolute; z-index: 4; left: 0; right: auto; bottom: 0; top: auto; width: 29%; height: auto; }
+  .login-mobile-bottom-art { position: absolute; z-index: 5; right: 0; bottom: 0; width: 55%; height: 9%; }
+  .login-mobile-bottom-art img { position: absolute; right: 0; bottom: 0; width: 100%; height: auto; }
+  .login-panel { display: block; position: absolute; inset: 0; z-index: 8; background: transparent; }
+  .login-panel-content {
+    width: 100%;
+    height: 100%;
+    padding: 62% 8% 4%;
+    display: flex;
+    align-items: center;
+  }
+  .login-brand { width: 100%; }
+  .login-emblem { width: min(58%, 232px); height: auto; aspect-ratio: 232 / 216; }
+  .login-brand-rule { width: 58%; max-width: 232px; height: 2px; margin-top: -1px; }
+  .login-form { width: 100%; }
+  .login-title {
+    margin: 14px 0 17px;
+    font-size: clamp(28px, 7.8vw, 38px);
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+  .login-phone-field,
+  .login-submit,
+  .login-code-instruction,
+  .login-code-fields { width: 100%; max-width: 380px; }
+  .login-phone-field { height: clamp(48px, 14vw, 56px); padding: 0 20px; gap: 12px; border-width: 2px; }
+  .login-phone-field input { font-size: clamp(15px, 4.2vw, 18px); }
+  .login-phone-icon { width: 22px; height: 22px; }
+  .login-submit { height: clamp(50px, 14vw, 56px); margin-top: 17px; font-size: clamp(19px, 5.5vw, 22px); gap: 15px; }
+  .login-organization-copy { margin-top: auto; margin-bottom: 0; font-size: clamp(12px, 3.6vw, 15px); line-height: 1.9; }
+  .login-credit { margin-top: 25px; font-size: clamp(9px, 2.6vw, 11px); line-height: 1.7; }
+  .login-credit a { font-size: clamp(10px, 3vw, 13px); }
+  .login-verification-form .login-title { margin-bottom: 9px; }
+  .login-code-instruction { font-size: clamp(11px, 3.2vw, 14px); line-height: 1.6; }
+  .login-code-phone { margin: 3px 0 12px; font-size: clamp(13px, 3.7vw, 16px); }
+  .login-code-fields { height: clamp(46px, 14vw, 56px); gap: clamp(5px, 2vw, 9px); }
+  .login-code-fields input { height: 100%; border-radius: 12px; font-size: clamp(20px, 6vw, 24px); }
+  .login-verification-form .login-submit { margin-top: 16px; }
+}
+
+@media (max-width: 390px) {
+  body.login-page { padding: 10px; }
+  .login-artboard { border-radius: 28px; min-height: 0; }
+  .login-panel-content { padding-top: 62%; }
+  .login-organization-copy { line-height: 1.75; }
+  .login-credit { margin-top: 18px; }
+}

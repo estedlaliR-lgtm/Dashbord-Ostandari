@@ -10,7 +10,7 @@ const updateLoginScale = () => {
   const viewport = window.visualViewport;
   const width = viewport?.width || document.documentElement.clientWidth || window.innerWidth;
   const height = viewport?.height || document.documentElement.clientHeight || window.innerHeight;
-  const scale = Math.min(
+  const scale = width <= 1100 ? 1 : Math.min(
     1,
     Math.max(0.1, (width - LOGIN_SAFE_MARGIN * 2) / LOGIN_WIDTH),
     Math.max(0.1, (height - LOGIN_SAFE_MARGIN * 2) / LOGIN_HEIGHT),
