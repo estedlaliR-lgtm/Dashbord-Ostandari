@@ -2,6 +2,7 @@ import Alpine from 'alpinejs';
 import { completeDashboardLogin } from './auth.js';
 import './tailwind.css';
 import './login.css';
+import { mountLoginSlider } from './login-slider.js';
 
 const LOGIN_WIDTH = 1448;
 const LOGIN_HEIGHT = 900;
@@ -12,7 +13,7 @@ const updateLoginScale = () => {
   const viewport = window.visualViewport;
   const width = viewport?.width || document.documentElement.clientWidth || window.innerWidth;
   const height = viewport?.height || document.documentElement.clientHeight || window.innerHeight;
-  const scale = width <= 1100 ? 1 : Math.min(
+  const scale = Math.min(
     1,
     Math.max(0.1, (width - LOGIN_SAFE_MARGIN * 2) / LOGIN_WIDTH),
     Math.max(0.1, (height - LOGIN_SAFE_MARGIN * 2) / LOGIN_HEIGHT),
@@ -95,6 +96,8 @@ Alpine.data('verifyController', () => ({
     window.setTimeout(() => { window.location.href = '/dashboard/'; }, 250);
   },
 }));
+
+mountLoginSlider();
 
 window.Alpine = Alpine;
 Alpine.start();
