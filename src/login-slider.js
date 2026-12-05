@@ -20,7 +20,7 @@ export function mountLoginSlider(root = document.querySelector('[data-login-slid
           <span class="login-slide-tag">${slide.tag}</span>
           <h2 class="login-slide-title">${slide.title} <em>${slide.accent}</em></h2>
         </figcaption>
-        <img class="login-slide-art" src="${slide.image}" alt="" draggable="false">
+        <div class="login-slide-art"><img src="${slide.image}" alt="" draggable="false"></div>
       </figure>`).join('')}
     <div class="login-slider-dots">
       ${SLIDES.map((slide, index) => `

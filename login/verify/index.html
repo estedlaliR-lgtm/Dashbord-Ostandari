@@ -8,60 +8,44 @@
   <title>تأیید کد | سامانه مدیریت شبکه دولت</title>
 </head>
 <body class="login-page">
-  <main class="login-shell" x-data="verifyController" aria-labelledby="login-title">
-    <section class="login-artboard" aria-label="تأیید کد ورود به سامانه مدیریت شبکه دولت">
-      <div class="login-photo-area">
-        <div class="login-slider" data-login-slider role="region" aria-roledescription="اسلایدشو" aria-label="معرفی سامانه"></div>
-        <img class="login-photo-ornament" src="/src/assets/login/ornament-photo.svg" alt="" aria-hidden="true">
-      </div>
-      <div class="login-curve-stack" aria-hidden="true">
-        <img class="login-curve login-curve-1" src="/src/assets/login/curve-light-blue.svg" alt="">
-        <img class="login-curve login-curve-2" src="/src/assets/login/curve-navy.svg" alt="">
-        <img class="login-curve login-curve-3" src="/src/assets/login/curve-blue.svg" alt="">
-        <img class="login-curve login-curve-4" src="/src/assets/login/curve-orange.svg" alt="">
-        <img class="login-curve login-curve-5" src="/src/assets/login/curve-peach.svg" alt="">
-        <img class="login-curve login-curve-6" src="/src/assets/login/curve-white.svg" alt="">
-      </div>
+  <main class="login-page-main" x-data="verifyController" aria-labelledby="login-title">
+    <div class="login-bg" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="login-layout">
+      <section class="login-card" aria-label="تأیید کد ورود به سامانه مدیریت شبکه دولت">
+        <header class="login-brand">
+          <img class="login-emblem" src="/src/assets/login/emblem.svg" alt="نشان جمهوری اسلامی ایران و عنوان سازمان">
+          <div class="login-brand-rule" aria-hidden="true"></div>
+        </header>
 
-      <section class="login-panel">
-        <img class="login-panel-ornament login-panel-ornament-top" src="/src/assets/login/ornament-top-right.svg" alt="">
-        <img class="login-panel-ornament login-panel-ornament-bottom" src="/src/assets/login/ornament-lower.svg" alt="">
+        <form class="login-form login-verification-form" @submit.prevent="submitCode" novalidate>
+          <h1 id="login-title" class="login-title">سامانه مدیریت شبکه دولت</h1>
+          <p class="login-code-instruction">کد تأیید ارسال‌شده به شماره همراه شما را وارد کنید</p>
+          <p class="login-code-phone" dir="ltr" x-text="maskedPhone"></p>
 
-        <div class="login-panel-content">
-          <header class="login-brand">
-            <img class="login-emblem" src="/src/assets/login/emblem.svg" alt="نشان جمهوری اسلامی ایران و عنوان سازمان">
-            <div class="login-brand-rule" aria-hidden="true"></div>
-          </header>
-
-          <form class="login-form login-verification-form" @submit.prevent="submitCode" novalidate>
-            <h1 id="login-title" class="login-title">سامانه مدیریت شبکه دولت</h1>
-            <p class="login-code-instruction">کد تأیید ارسال‌شده به شماره همراه شما را وارد کنید</p>
-            <p class="login-code-phone" dir="ltr" x-text="maskedPhone"></p>
-
-            <div class="login-code-fields" dir="ltr" @paste.prevent="pasteCode($event)" aria-label="کد تأیید شش رقمی">
-              <input x-ref="code0" x-model="digits[0]" @input="handleInput($event, 0)" @keydown="handleKeydown($event, 0)" type="tel" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="رقم اول کد">
-              <input x-ref="code1" x-model="digits[1]" @input="handleInput($event, 1)" @keydown="handleKeydown($event, 1)" type="tel" inputmode="numeric" maxlength="1" aria-label="رقم دوم کد">
-              <input x-ref="code2" x-model="digits[2]" @input="handleInput($event, 2)" @keydown="handleKeydown($event, 2)" type="tel" inputmode="numeric" maxlength="1" aria-label="رقم سوم کد">
-              <input x-ref="code3" x-model="digits[3]" @input="handleInput($event, 3)" @keydown="handleKeydown($event, 3)" type="tel" inputmode="numeric" maxlength="1" aria-label="رقم چهارم کد">
-              <input x-ref="code4" x-model="digits[4]" @input="handleInput($event, 4)" @keydown="handleKeydown($event, 4)" type="tel" inputmode="numeric" maxlength="1" aria-label="رقم پنجم کد">
-              <input x-ref="code5" x-model="digits[5]" @input="handleInput($event, 5)" @keydown="handleKeydown($event, 5)" type="tel" inputmode="numeric" maxlength="1" aria-label="رقم ششم کد">
-            </div>
-            <p class="login-error login-code-message" x-show="hasError" x-text="errorMessage" aria-live="polite"></p>
-            <p class="login-feedback login-code-message" x-show="isValid" x-text="successMessage" aria-live="polite"></p>
-            <button class="login-submit" type="submit">
-              <span>تأیید و ورود</span>
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </form>
-
-          <p class="login-organization-copy">مدیریت فناوری اطلاعات، امنیت فضای مجازی و شبکه دولت<br>استانداری مازندران</p>
-          <footer class="login-credit">
-            <span>طراحی و توسعه یافته توسط</span>
-            <a href="https://irancompile.com/" target="_blank" rel="noopener noreferrer">شرکت مهندسی صدرا رایانه نوین طبرستان</a>
-          </footer>
-        </div>
+          <div class="login-code-fields" dir="ltr" @paste.prevent="pasteCode($event)" aria-label="کد تأیید شش رقمی">
+            <input x-ref="code0" x-model="digits[0]" @input="handleInput($event, 0)" @keydown="handleKeydown($event, 0)" type="tel" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="رقم اول کد">
+            <input x-ref="code1" x-model="digits[1]" @input="handleInput($event, 1)" @keydown="handleKeydown($event, 1)" type="tel" inputmode="numeric" maxlength="1" aria-label="رقم دوم کد">
+            <input x-ref="code2" x-model="digits[2]" @input="handleInput($event, 2)" @keydown="handleKeydown($event, 2)" type="tel" inputmode="numeric" maxlength="1" aria-label="رقم سوم کد">
+            <input x-ref="code3" x-model="digits[3]" @input="handleInput($event, 3)" @keydown="handleKeydown($event, 3)" type="tel" inputmode="numeric" maxlength="1" aria-label="رقم چهارم کد">
+            <input x-ref="code4" x-model="digits[4]" @input="handleInput($event, 4)" @keydown="handleKeydown($event, 4)" type="tel" inputmode="numeric" maxlength="1" aria-label="رقم پنجم کد">
+            <input x-ref="code5" x-model="digits[5]" @input="handleInput($event, 5)" @keydown="handleKeydown($event, 5)" type="tel" inputmode="numeric" maxlength="1" aria-label="رقم ششم کد">
+          </div>
+          <p class="login-error login-code-message" x-show="hasError" x-text="errorMessage" aria-live="polite"></p>
+          <p class="login-feedback login-code-message" x-show="isValid" x-text="successMessage" aria-live="polite"></p>
+          <button class="login-submit" type="submit">
+            <span>تأیید و ورود</span>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </form>
+        <p class="login-organization-copy">مدیریت فناوری اطلاعات، امنیت فضای مجازی و شبکه دولت<br>استانداری مازندران</p>
+        <footer class="login-credit">
+          <span>طراحی و توسعه یافته توسط</span>
+          <a href="https://irancompile.com/" target="_blank" rel="noopener noreferrer">شرکت مهندسی صدرا رایانه نوین طبرستان</a>
+        </footer>
       </section>
-    </section>
+
+      <div class="login-slider" data-login-slider role="region" aria-roledescription="اسلایدشو" aria-label="معرفی سامانه"></div>
+    </div>
   </main>
   <script type="module" src="/src/login-verify.js"></script>
 </body>
