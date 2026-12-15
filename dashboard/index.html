@@ -1,24 +1,42 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#ffffff"><meta name="description" content="پیشخوان سامانه مدیریت سازمانی استانداری"><title>پیشخوان | سامانه مدیریت سازمانی</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#1c3541"><meta name="description" content="پیشخوان سامانه مدیریت شبکه دولت "><title>پیشخوان | سامانه مدیریت شبکه دولت </title>
 </head>
 <body>
 <!-- SHARED_CHROME_TOP -->
 <main class="future-content" :class="{ 'content-sidebar-collapsed': isCollapsed && isOpen, 'content-sidebar-closed': !isOpen }" x-data="dashboardController" aria-label="محتوای سامانه">
         <div class="dashboard-page">
           <div class="dashboard-layout">
-            <section class="dashboard-intro" aria-label="خوشامدگویی و تاریخ امروز">
-              <div class="dashboard-intro-copy">
-                <p class="dashboard-intro-kicker">سامانه مدیریت سازمانی استانداری</p>
-                <h2 class="dashboard-intro-title">سلام، مدیر سامانه</h2>
-                <p class="dashboard-intro-message">به پیشخوان خوش آمدید؛ نمایی فشرده از درخواست‌ها، برنامه‌ها و عملکرد واحدها.</p>
-                <time class="dashboard-intro-date" x-text="todayLabel" :datetime="today ? today.toISOString() : ''">در حال دریافت تاریخ…</time>
+            <section class="dashboard-banner" aria-label="پیام خوشامدگویی و تاریخ امروز">
+              <div class="dashboard-banner-sheen" aria-hidden="true"></div>
+              <svg class="dashboard-banner-scene" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
+                <path fill="#3A506B" opacity=".42" d="M0 150L90 108L150 128L260 62L340 118L430 88L520 132L640 70L720 112L800 84L910 138L1020 76L1110 122L1200 96V220H0Z"/>
+                <path fill="#1C3541" opacity=".85" d="M0 178L120 138L220 166L330 124L450 172L560 142L680 180L790 134L900 170L1030 128L1200 176V220H0Z"/>
+                <path fill="#0B132B" opacity=".9" d="M0 204C150 176 260 208 420 192S720 172 880 198S1100 184 1200 200V220H0Z"/>
+              </svg>
+              <div class="dashboard-banner-copy">
+                <p class="dashboard-banner-chip"><span class="dashboard-banner-live" aria-hidden="true"></span><time x-text="todayLabel" :datetime="today ? today.toISOString() : ''">در حال دریافت تاریخ…</time></p>
+                <h2 class="dashboard-banner-title"><span x-text="greeting"></span>،<br><em>به سامانه مدیریت شبکه دولت  <span class="dashboard-nowrap">خوش آمدید</span></em></h2>
+                <p class="dashboard-banner-message">نمایی فشرده از درخواست‌ها، برنامه‌ها و عملکرد واحدهای استانداری مازندران؛ همه‌چیز در یک نگاه.</p>
+                <div class="dashboard-banner-actions">
+                  <a class="dashboard-banner-button is-primary" href="/requests/" @click="navigateTo('approvals')">بررسی درخواست‌ها</a>
+                  <a class="dashboard-banner-button" href="/reports/" @click="navigateTo('reports')">مشاهده گزارش‌ها</a>
+                </div>
+              
               </div>
-              <span class="dashboard-sample-notice" role="note">
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 8v4m0 4h.01M10.3 3.8 2.9 17.5a1.8 1.8 0 0 0 1.6 2.7h15a1.8 1.8 0 0 0 1.6-2.7L13.7 3.8a2 2 0 0 0-3.4 0Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                همه اعداد و ردیف‌ها نمایشی و آزمایشی‌اند
-              </span>
+              <div class="dashboard-banner-map">
+                <svg viewBox="0 0 580 290" role="img" aria-label="نمای نمادین ارتباط شهرهای مازندران با مرکز استان در ساری">
+                  <g fill="none" stroke="#5BC0DE" stroke-width="1.5" opacity=".34"><path d="M20 38q20-10 40 0t40 0t40 0t40 0"/><path d="M210 22q20-10 40 0t40 0t40 0"/><path d="M370 46q20-10 40 0t40 0t40 0"/></g>
+                  <text x="290" y="68" text-anchor="middle" fill="#9fd8ea">دریای خزر</text>
+                  <g fill="none" stroke="#5BC0DE" stroke-width="1.6" opacity=".45"><path d="M45 105L115 130L190 168L265 150L330 198L385 142L445 190L525 130"/><path d="M445 190L408 242L330 198"/></g>
+                  <g class="dashboard-map-flow" fill="none" stroke="#F4D6B0" stroke-width="2.4" stroke-linecap="round"><path d="M445 190Q250 40 45 105"/><path d="M445 190Q300 100 190 168"/><path d="M445 190Q355 110 265 150"/><path d="M445 190Q385 230 330 198"/><path d="M445 190L385 142"/><path d="M445 190L408 242"/><path d="M445 190L525 130"/></g>
+                  <g fill="none" stroke="#5BC0DE" stroke-width="2"><circle class="dashboard-map-halo" cx="45" cy="105" r="11"/><circle class="dashboard-map-halo h2" cx="190" cy="168" r="11"/><circle class="dashboard-map-halo h3" cx="330" cy="198" r="11"/><circle class="dashboard-map-halo h4" cx="525" cy="130" r="11"/><circle class="dashboard-map-halo h2" cx="445" cy="190" r="20"/><circle class="dashboard-map-halo h4" cx="445" cy="190" r="20"/></g>
+                  <g fill="#5BC0DE" stroke="#0B132B" stroke-width="3"><circle cx="45" cy="105" r="8"/><circle cx="115" cy="130" r="7"/><circle cx="190" cy="168" r="8"/><circle cx="265" cy="150" r="7"/><circle cx="330" cy="198" r="8"/><circle cx="385" cy="142" r="8"/><circle cx="408" cy="242" r="7"/><circle cx="525" cy="130" r="8"/></g>
+                  <circle cx="445" cy="190" r="15" fill="#F4D6B0" stroke="#0B132B" stroke-width="4"/>
+                  <g fill="#ffffff" text-anchor="middle" font-weight="500" style="paint-order:stroke;stroke:#0B132B;stroke-width:4px;stroke-linejoin:round"><text x="45" y="90">رامسر</text><text x="108" y="157">تنکابن</text><text x="186" y="198">چالوس</text><text x="262" y="132">نور</text><text x="325" y="230">آمل</text><text x="382" y="123">بابل</text><text x="408" y="272">قائم‌شهر</text><text x="528" y="112">بهشهر</text><text x="482" y="222" font-weight="800" fill="#F4D6B0">ساری</text></g>
+                </svg>
+              </div>
             </section>
 
             <section class="dashboard-stats" aria-label="چهار شاخص آماری نمونه">

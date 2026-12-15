@@ -24,9 +24,9 @@ const PAGE_TITLES = {
 
 const readTheme = () => {
   try {
-    return window.localStorage.getItem(THEME_STORAGE_KEY) === 'dark';
+    return window.localStorage.getItem(THEME_STORAGE_KEY) !== 'light';
   } catch {
-    return false;
+    return true;
   }
 };
 
@@ -41,7 +41,7 @@ const saveTheme = (theme) => {
 export function registerHeader(Alpine) {
   Alpine.data('headerController', () => ({
     searchQuery: '',
-    isDark: false,
+    isDark: true,
     pageTitle: 'پیشخوان',
 
     get sidebarIsOpen() {
@@ -74,6 +74,7 @@ export function registerHeader(Alpine) {
 
     applyTheme() {
       document.documentElement.classList.toggle('dark', this.isDark);
+      document.documentElement.classList.toggle('light', !this.isDark);
     },
   }));
 }

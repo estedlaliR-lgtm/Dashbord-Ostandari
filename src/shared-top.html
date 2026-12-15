@@ -1,3 +1,4 @@
+<script>try{if(localStorage.getItem("standard-governorate-dashboard-theme")==="light"){document.documentElement.classList.add("light")}}catch(e){}</script>
     <div class="app-shell" x-data="sidebarController" @keydown.window.escape="closeMenu(); closeOnMobile()" @toggle-sidebar="toggleSidebar()">
       <div class="mobile-backdrop" x-cloak x-show="isOpen" x-transition.opacity.duration.180ms @click="closeSidebar()" aria-hidden="true"></div>
 
@@ -35,10 +36,10 @@
         :class="{ 'sidebar-is-collapsed': isCollapsed }"
         :data-open="isOpen ? 'true' : 'false'"
         :aria-hidden="!isOpen"
-        aria-label="منوی کناری سامانه مدیریت سازمانی"
+        aria-label="منوی کناری سامانه مدیریت شبکه دولت"
       >
         <header class="sidebar-header flex items-center justify-between gap-3">
-          <a class="brand flex min-w-0 items-center gap-3" href="/dashboard/" aria-label="سامانه مدیریت سازمانی استانداری">
+          <a class="brand flex min-w-0 items-center gap-3" href="/dashboard/" aria-label="سامانه مدیریت شبکه دولت ">
             <span class="brand-mark flex shrink-0 items-center justify-center" aria-hidden="true">
               <svg viewBox="0 0 40 40" fill="none" class="brand-logo">
                 <path d="M20 4.5 34 12.5v15L20 35.5 6 27.5v-15L20 4.5Z" fill="currentColor" fill-opacity=".12" />
@@ -47,7 +48,7 @@
               </svg>
             </span>
             <span class="brand-copy min-w-0">
-              <span class="brand-title block truncate">سامانه مدیریت سازمانی</span>
+              <span class="brand-title block truncate">سامانه مدیریت شبکه دولت </span>
               <span class="brand-subtitle block">استانداری</span>
             </span>
           </a>
@@ -63,6 +64,7 @@
         <nav class="sidebar-navigation" aria-label="منوی سامانه">
           <section class="nav-group">
             <button class="nav-section-heading" type="button" @click="toggleMenu('main')" :aria-expanded="isGroupOpen('main')" aria-controls="group-main">
+              <span class="nav-section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m3.8 10.5 8.2-7 8.2 7v9.2a1.5 1.5 0 0 1-1.5 1.5h-13a1.5 1.5 0 0 1-1.5-1.5v-9.2Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 21v-7h6v7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               <span class="nav-section-title">منوی اصلی</span>
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="group-chevron" :class="{ 'is-rotated': !isGroupOpen('main') }"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
             </button>
@@ -77,6 +79,7 @@
 
           <section class="nav-group">
             <button class="nav-section-heading" type="button" @click="toggleMenu('organization')" :aria-expanded="isGroupOpen('organization')" aria-controls="group-organization">
+              <span class="nav-section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 20.5h17M5.5 20.5V5.8a1.3 1.3 0 0 1 1.3-1.3h10.4a1.3 1.3 0 0 1 1.3 1.3v14.7M9 8h2m2 0h2M9 12h2m2 0h2M10 20.5v-4h4v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               <span class="nav-section-title">مدیریت سازمان</span>
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="group-chevron" :class="{ 'is-rotated': !isGroupOpen('organization') }"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
             </button>
@@ -121,6 +124,7 @@
 
           <section class="nav-group">
             <button class="nav-section-heading" type="button" @click="toggleMenu('workflow')" :aria-expanded="isGroupOpen('workflow')" aria-controls="group-workflow">
+              <span class="nav-section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3.8h7l4 4v12.4H7a2 2 0 0 1-2-2V5.8a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 4v4h4M8.5 13h7M8.5 16.5h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
               <span class="nav-section-title">گردش کار و نظارت</span>
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="group-chevron" :class="{ 'is-rotated': !isGroupOpen('workflow') }"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
             </button>
@@ -156,6 +160,7 @@
 
           <section class="nav-group">
             <button class="nav-section-heading" type="button" @click="toggleMenu('system')" :aria-expanded="isGroupOpen('system')" aria-controls="group-system">
+              <span class="nav-section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z" stroke="currentColor" stroke-width="1.7"/><path d="m19.4 13.6 1.1.8-1.5 2.6-1.3-.5a7.8 7.8 0 0 1-1.6.9l-.2 1.4h-3l-.2-1.4a7.8 7.8 0 0 1-1.6-.9l-1.3.5-1.5-2.6 1.1-.8a7.6 7.6 0 0 1 0-1.8l-1.1-.8 1.5-2.6 1.3.5a7.8 7.8 0 0 1 1.6-.9l.2-1.4h3l.2 1.4a7.8 7.8 0 0 1 1.6.9l1.3-.5 1.5 2.6-1.1.8a7.6 7.6 0 0 1 0 1.8Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-1.5 0)"/></svg></span>
               <span class="nav-section-title">سیستم</span>
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="group-chevron" :class="{ 'is-rotated': !isGroupOpen('system') }"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
             </button>

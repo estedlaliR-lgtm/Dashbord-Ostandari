@@ -22,6 +22,16 @@ const jalaliEventDate = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
   month: 'short',
 });
 
+const tehranHour = new Intl.DateTimeFormat('en-US', { hour: 'numeric', hourCycle: 'h23', timeZone: 'Asia/Tehran' });
+
+function greetingFor(date) {
+  const hour = Number(tehranHour.format(date));
+  if (hour >= 5 && hour < 12) return 'صبح بخیر';
+  if (hour >= 12 && hour < 17) return 'روز بخیر';
+  if (hour >= 17 && hour < 21) return 'عصر بخیر';
+  return 'شب بخیر';
+}
+
 const persianNumber = new Intl.NumberFormat('fa-IR');
 
 function localNoon(date) {
@@ -93,6 +103,7 @@ export function registerDashboard(Alpine) {
   Alpine.data('dashboardController', () => ({
     today: null,
     todayLabel: '',
+    greeting: '',
     todayDayNumber: '',
     todayKey: '',
     calendarDate: null,
@@ -111,6 +122,7 @@ export function registerDashboard(Alpine) {
     init() {
       this.today = localNoon(new Date());
       this.todayLabel = longJalaliDate.format(this.today);
+      this.greeting = greetingFor(new Date());
       this.todayDayNumber = persianNumber.format(getJalaliParts(this.today).day);
       this.todayKey = jalaliDateKey(this.today);
       this.calendarDate = localNoon(this.today);

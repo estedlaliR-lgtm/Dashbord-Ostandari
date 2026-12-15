@@ -40,13 +40,13 @@
 }
 
 @media (min-width: 980px) {
-  .login-slider { order: 0; flex: 1; height: min(78vh, 680px); margin: 0; }
-  .login-slide-caption { padding-top: 6px; }
-  .login-slide-title { margin-top: 10px; font-size: clamp(34px, 3.2vw, 46px); }
-  .login-slide-tag { padding: 6px 18px; font-size: 15px; }
-  .login-slide-art { margin-top: 10px; }
-  .login-slide-art::before { height: auto; width: min(92%, 520px); }
-  .login-slide-art img { filter: drop-shadow(0 22px 30px rgba(2, 15, 40, .45)); }
+  .login-slider { order: 0; flex: 1; height: min(68vh, 580px); margin: 0; }
+  .login-slide-caption { padding-top: 4px; }
+  .login-slide-title { margin-top: 8px; font-size: clamp(28px, 2.6vw, 38px); }
+  .login-slide-tag { padding: 5px 15px; font-size: 13px; }
+  .login-slide-art { width: 84%; align-self: center; margin-top: 6px; }
+  .login-slide-art::before { height: auto; width: min(88%, 460px); }
+  .login-slide-art img { filter: drop-shadow(0 18px 24px rgba(2, 15, 40, .45)); }
   .login-slider-dots { bottom: -2px; }
   .login-slider-dot span { width: 9px; height: 9px; }
   .login-slider-dot.is-active span { width: 40px; }

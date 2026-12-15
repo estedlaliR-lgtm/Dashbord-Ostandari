@@ -237,6 +237,8 @@ export function registerSidebar(Alpine) {
     toggleCollapsed() {
       this.isCollapsed = !this.isCollapsed;
       saveValue(STORAGE_KEYS.collapsed, this.isCollapsed);
+      // A collapsed sidebar should show only its section icons, never a clipped submenu.
+      if (this.isCollapsed) this.closeMenu();
     },
 
     menuForPage(item) {
@@ -260,6 +262,16 @@ export function registerSidebar(Alpine) {
     toggleMenu(menu) {
       const valid = ['main', 'organization', 'workflow', 'system', 'users', 'units', 'processes'];
       if (!valid.includes(menu)) return;
+
+      // Clicking any section while the sidebar is icon-only must first restore
+      // the full sidebar width, then reveal that section's submenu.
+      if (this.isCollapsed) {
+        this.isCollapsed = false;
+        saveValue(STORAGE_KEYS.collapsed, false);
+        this.openMenu = menu;
+        return;
+      }
+
       this.openMenu = this.openMenu === menu ? '' : menu;
     },
 
