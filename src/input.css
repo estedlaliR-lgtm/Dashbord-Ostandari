@@ -1,1 +1,20 @@
 @import "tailwindcss";
+
+/* توکن‌های طراحی صفحات ورود و تأیید کد (فقط کلاس‌های استفاده‌شده در خروجی می‌آیند) */
+@theme {
+  --color-navy-950: #04102a;
+  --color-navy-900: #061a3d;
+  --color-brand-600: #1565c0;
+  --color-brand-500: #1764ad;
+  --color-brand-400: #2f86e0;
+  --color-gold: #ff9b24;
+  --color-gold-soft: #ffb066;
+  --color-ink: #0f2547;
+  --color-ink-soft: #3f5683;
+  --color-muted: #6d81a6;
+  --color-line: #dce7f7;
+  --color-line-strong: #c6d9f2;
+  --color-danger: #d2455a;
+  --font-login: "Vazirmatn", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  --font-nastaliq: "IranNastaliq", "Vazirmatn", serif;
+}

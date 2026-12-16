@@ -3,49 +3,204 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#eef5ff">
-  <meta name="description" content="تأیید کد ورود به سامانه مدیریت شبکه دولت استانداری مازندران">
+  <meta name="theme-color" content="#04102a">
+  <meta name="description" content="تأیید کد پیامکی برای ورود به سامانه مدیریت شبکه دولت استانداری مازندران">
   <title>تأیید کد | سامانه مدیریت شبکه دولت</title>
 </head>
-<body class="login-page">
-  <main class="login-page-main" x-data="verifyController" aria-labelledby="login-title">
-    <div class="login-bg" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="login-layout">
-      <section class="login-card" aria-label="تأیید کد ورود به سامانه مدیریت شبکه دولت">
-        <header class="login-brand">
-          <img class="login-emblem" src="/src/assets/login/emblem.svg" alt="نشان جمهوری اسلامی ایران و عنوان سازمان">
-          <div class="login-brand-rule" aria-hidden="true"></div>
-        </header>
+<body x-data="verifyApp"
+      class="min-h-dvh grid place-items-center p-6 max-[1023px]:p-0 bg-navy-950 font-login text-ink antialiased">
 
-        <form class="login-form login-verification-form" @submit.prevent="submitCode" novalidate>
-          <h1 id="login-title" class="login-title">سامانه مدیریت شبکه دولت</h1>
-          <p class="login-code-instruction">کد تأیید ارسال‌شده به شماره همراه شما را وارد کنید</p>
-          <p class="login-code-phone" dir="ltr" x-text="maskedPhone"></p>
+  <!-- پس‌زمینهٔ تزئینی -->
+  <div aria-hidden="true" class="fixed inset-0 z-0 overflow-hidden pointer-events-none"
+       style="background:linear-gradient(155deg,#04102a 0%,#061a3d 45%,#071f4a 100%)">
+    <span class="absolute rounded-full blur-[10px]"
+          style="width:62vw;height:62vw;top:-26vw;right:-14vw;background:radial-gradient(circle,rgba(47,134,224,.55),transparent 65%)"></span>
+    <span class="absolute rounded-full blur-[10px]"
+          style="width:46vw;height:46vw;bottom:-20vw;left:-12vw;background:radial-gradient(circle,rgba(255,155,36,.3),transparent 65%)"></span>
+    <span class="absolute inset-0"
+          style="background-image:radial-gradient(rgba(255,255,255,.13) 1px,transparent 1.3px);background-size:28px 28px;-webkit-mask-image:radial-gradient(ellipse at 50% 42%,#000 15%,transparent 78%);mask-image:radial-gradient(ellipse at 50% 42%,#000 15%,transparent 78%)"></span>
+  </div>
 
-          <div class="login-code-fields" dir="ltr" @paste.prevent="pasteCode($event)" aria-label="کد تأیید شش رقمی">
-            <input x-ref="code0" x-model="digits[0]" @input="handleInput($event, 0)" @keydown="handleKeydown($event, 0)" type="tel" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="رقم اول کد">
-            <input x-ref="code1" x-model="digits[1]" @input="handleInput($event, 1)" @keydown="handleKeydown($event, 1)" type="tel" inputmode="numeric" maxlength="1" aria-label="رقم دوم کد">
-            <input x-ref="code2" x-model="digits[2]" @input="handleInput($event, 2)" @keydown="handleKeydown($event, 2)" type="tel" inputmode="numeric" maxlength="1" aria-label="رقم سوم کد">
-            <input x-ref="code3" x-model="digits[3]" @input="handleInput($event, 3)" @keydown="handleKeydown($event, 3)" type="tel" inputmode="numeric" maxlength="1" aria-label="رقم چهارم کد">
-            <input x-ref="code4" x-model="digits[4]" @input="handleInput($event, 4)" @keydown="handleKeydown($event, 4)" type="tel" inputmode="numeric" maxlength="1" aria-label="رقم پنجم کد">
-            <input x-ref="code5" x-model="digits[5]" @input="handleInput($event, 5)" @keydown="handleKeydown($event, 5)" type="tel" inputmode="numeric" maxlength="1" aria-label="رقم ششم کد">
+  <main class="relative z-10 w-full max-w-[1280px] min-h-[min(780px,calc(100dvh_-_48px))] grid grid-cols-[480px_minmax(0,1fr)] bg-white rounded-[28px] overflow-hidden shadow-[0_44px_90px_-34px_rgba(2,10,28,.72),0_0_0_1px_rgba(255,255,255,.06)] max-[1023px]:flex max-[1023px]:flex-col max-[1023px]:min-h-dvh max-[1023px]:rounded-none max-[1023px]:shadow-none">
+
+    <!-- ================= پنل تصویری ================= -->
+    <section class="hero relative order-2 flex flex-col min-w-0 min-h-0 overflow-hidden isolate text-white bg-navy-900 px-[var(--pad-x)] py-[var(--pad-y)] max-[1023px]:order-first max-[1023px]:flex-none max-[1023px]:h-[clamp(230px,34vh,320px)] max-[1023px]:px-[clamp(22px,4vw,34px)] max-[1023px]:py-[clamp(22px,4vw,34px)]"
+         aria-label="معرفی سامانه">
+      <img src="/src/assets/login/building-photo.jpg" alt="" aria-hidden="true"
+           class="absolute inset-0 -z-[2] w-full h-full object-cover opacity-55">
+      <span aria-hidden="true" class="absolute inset-0 -z-[1]"
+            style="background:radial-gradient(circle at 72% 18%,rgba(47,134,224,.5),transparent 55%),linear-gradient(165deg,rgba(6,26,61,.7) 0%,rgba(4,16,42,.95) 72%)"></span>
+
+      <div class="flex flex-col gap-[clamp(16px,2.6vh,26px)] flex-1 min-h-0">
+        <p class="badge self-start inline-flex items-center gap-2 px-4 py-2 text-[13.5px] font-bold text-[#eaf3ff] bg-white/10 border border-white/[.22] rounded-full backdrop-blur-[8px]">
+          <span class="w-2 h-2 rounded-full bg-gold shadow-[0_0_0_4px_rgba(255,155,36,.28)]"></span>
+          استانداری مازندران
+        </p>
+
+        <h2 class="m-0 font-nastaliq font-normal leading-[2] text-[clamp(28px,3vw,46px)] text-white [text-shadow:0_8px_34px_rgba(0,0,0,.45)] max-[1023px]:text-[clamp(26px,5.4vw,40px)] max-[1023px]:leading-[1.9]">سامانه مدیریت شبکه دولت</h2>
+
+        <figure class="flex flex-col items-center gap-3 text-center flex-1 min-h-0 m-0">
+          <figcaption class="flex flex-col items-center gap-3 text-center">
+            <span class="inline-flex items-center gap-2 px-[15px] py-[5px] text-[12.5px] font-bold text-[#dcecff] bg-white/[.12] border border-white/20 rounded-full">
+              <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>امنیت
+            </span>
+            <p class="m-0 text-[clamp(17px,1.6vw,24px)] font-extrabold leading-[1.75] text-white [text-shadow:0_4px_20px_rgba(2,20,48,.5)]">
+              ورود امن با <em class="not-italic text-gold-soft">تأیید پیامکی</em>
+            </p>
+          </figcaption>
+          <img src="/src/assets/login/slider/3-security.svg" alt="" draggable="false"
+               class="flex-1 min-h-0 w-full max-w-[540px] mx-auto object-contain max-[1023px]:hidden">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================= پنل فرم ================= -->
+    <section class="panel order-1 flex flex-col min-w-0 px-[var(--pad-x)] py-[var(--pad-y)] bg-white overflow-y-auto max-[1023px]:flex-1 max-[1023px]:overflow-visible max-[1023px]:px-[clamp(20px,6vw,40px)] max-[1023px]:pt-[clamp(28px,6vw,44px)] max-[1023px]:pb-[clamp(26px,5vw,38px)]">
+      <header class="flex flex-col items-center">
+        <img src="/src/assets/login/emblem.svg" width="124" height="115"
+             alt="نشان جمهوری اسلامی ایران و عنوان سازمان"
+             class="w-[var(--brand-w)] h-auto max-[1023px]:w-[clamp(104px,26vw,132px)]">
+        <span aria-hidden="true"
+              class="w-[var(--brand-w)] h-[3px] mt-2 rounded-[3px] max-[1023px]:w-[clamp(104px,26vw,132px)]"
+              style="background:linear-gradient(90deg,transparent,#ff9b24,transparent)"></span>
+      </header>
+
+      <div class="head-block mt-[var(--head-mt)] text-center">
+        <span class="eyebrow inline-block mb-2.5 px-3.5 py-[5px] text-[12.5px] font-extrabold text-brand-600 bg-[#eaf3ff] rounded-full">تأیید شماره همراه</span>
+        <h1 class="m-0 text-[clamp(23px,2.1vw,30px)] font-extrabold leading-[1.7] tracking-[-0.01em] text-ink max-[1023px]:text-[clamp(22px,5.4vw,28px)]">کد تأیید را وارد کنید</h1>
+        <p class="lead mt-2.5 text-[14.5px] font-medium leading-[var(--lead-lh)] text-muted"
+           x-show="phone">
+          کد ۶ رقمی ارسال‌شده به شماره
+          <bdi dir="ltr" class="font-extrabold text-ink" x-text="phone"></bdi>
+          را وارد کنید.
+          <a href="/login/"
+             class="inline-block text-brand-600 font-bold rounded-md hover:underline focus-visible:[outline:3px_solid_#ff9b24] focus-visible:[outline-offset:3px]">تغییر شماره</a>
+        </p>
+        <p class="lead mt-2.5 text-[14.5px] font-medium leading-[var(--lead-lh)] text-danger font-bold"
+           x-show="!phone" x-cloak>
+          شماره همراهی پیدا نشد؛
+          <a href="/login/"
+             class="inline-block text-brand-600 font-bold rounded-md hover:underline focus-visible:[outline:3px_solid_#ff9b24] focus-visible:[outline-offset:3px]">دوباره وارد شوید</a>.
+        </p>
+      </div>
+
+      <!-- ---------- فرم کد تأیید ---------- -->
+      <form class="mt-[var(--form-mt)]" novalidate x-show="!success && phone" x-cloak @submit.prevent="submit">
+        <div class="flex flex-col items-center gap-3">
+          <label for="otp-0" class="text-[14px] font-bold text-ink-soft">کد تأیید</label>
+
+          <!-- باکس‌های کد (۶ رقمی، چپ‌به‌راست) -->
+          <div dir="ltr" class="flex justify-center" style="gap:var(--otp-gap)"
+               @paste="onPaste($event)"
+               role="group" aria-label="کد تأیید شش رقمی">
+            <input id="otp-0" x-ref="d0" type="tel" inputmode="numeric" autocomplete="one-time-code"
+                   maxlength="1" pattern="[0-9]*" aria-label="رقم 1 کد تأیید"
+                   x-model="digits[0]" @input="onDigit(0, $event)" @keydown="onKey(0, $event)" @focus="$event.target.select()"
+                   :aria-invalid="error ? 'true' : 'false'"
+                   class="otp-box w-[var(--otp-w)] h-[var(--otp-h)] p-0 text-center font-login text-[clamp(19px,4.6vw,23px)] font-extrabold tracking-[0.04em] text-ink bg-[#f6f9fe] border-[1.5px] border-line rounded-[14px] outline-none transition-[border-color,box-shadow,background-color] duration-[180ms] focus:bg-white focus:border-brand-400 focus:shadow-[0_0_0_4px_rgba(47,134,224,.16)]"
+                   :class="{ 'is-invalid': error }">
+            <input id="otp-1" x-ref="d1" type="tel" inputmode="numeric"
+                   maxlength="1" pattern="[0-9]*" aria-label="رقم 2 کد تأیید"
+                   x-model="digits[1]" @input="onDigit(1, $event)" @keydown="onKey(1, $event)" @focus="$event.target.select()"
+                   :aria-invalid="error ? 'true' : 'false'"
+                   class="otp-box w-[var(--otp-w)] h-[var(--otp-h)] p-0 text-center font-login text-[clamp(19px,4.6vw,23px)] font-extrabold tracking-[0.04em] text-ink bg-[#f6f9fe] border-[1.5px] border-line rounded-[14px] outline-none transition-[border-color,box-shadow,background-color] duration-[180ms] focus:bg-white focus:border-brand-400 focus:shadow-[0_0_0_4px_rgba(47,134,224,.16)]"
+                   :class="{ 'is-invalid': error }">
+            <input id="otp-2" x-ref="d2" type="tel" inputmode="numeric"
+                   maxlength="1" pattern="[0-9]*" aria-label="رقم 3 کد تأیید"
+                   x-model="digits[2]" @input="onDigit(2, $event)" @keydown="onKey(2, $event)" @focus="$event.target.select()"
+                   :aria-invalid="error ? 'true' : 'false'"
+                   class="otp-box w-[var(--otp-w)] h-[var(--otp-h)] p-0 text-center font-login text-[clamp(19px,4.6vw,23px)] font-extrabold tracking-[0.04em] text-ink bg-[#f6f9fe] border-[1.5px] border-line rounded-[14px] outline-none transition-[border-color,box-shadow,background-color] duration-[180ms] focus:bg-white focus:border-brand-400 focus:shadow-[0_0_0_4px_rgba(47,134,224,.16)]"
+                   :class="{ 'is-invalid': error }">
+            <input id="otp-3" x-ref="d3" type="tel" inputmode="numeric"
+                   maxlength="1" pattern="[0-9]*" aria-label="رقم 4 کد تأیید"
+                   x-model="digits[3]" @input="onDigit(3, $event)" @keydown="onKey(3, $event)" @focus="$event.target.select()"
+                   :aria-invalid="error ? 'true' : 'false'"
+                   class="otp-box w-[var(--otp-w)] h-[var(--otp-h)] p-0 text-center font-login text-[clamp(19px,4.6vw,23px)] font-extrabold tracking-[0.04em] text-ink bg-[#f6f9fe] border-[1.5px] border-line rounded-[14px] outline-none transition-[border-color,box-shadow,background-color] duration-[180ms] focus:bg-white focus:border-brand-400 focus:shadow-[0_0_0_4px_rgba(47,134,224,.16)]"
+                   :class="{ 'is-invalid': error }">
+            <input id="otp-4" x-ref="d4" type="tel" inputmode="numeric"
+                   maxlength="1" pattern="[0-9]*" aria-label="رقم 5 کد تأیید"
+                   x-model="digits[4]" @input="onDigit(4, $event)" @keydown="onKey(4, $event)" @focus="$event.target.select()"
+                   :aria-invalid="error ? 'true' : 'false'"
+                   class="otp-box w-[var(--otp-w)] h-[var(--otp-h)] p-0 text-center font-login text-[clamp(19px,4.6vw,23px)] font-extrabold tracking-[0.04em] text-ink bg-[#f6f9fe] border-[1.5px] border-line rounded-[14px] outline-none transition-[border-color,box-shadow,background-color] duration-[180ms] focus:bg-white focus:border-brand-400 focus:shadow-[0_0_0_4px_rgba(47,134,224,.16)]"
+                   :class="{ 'is-invalid': error }">
+            <input id="otp-5" x-ref="d5" type="tel" inputmode="numeric"
+                   maxlength="1" pattern="[0-9]*" aria-label="رقم 6 کد تأیید"
+                   x-model="digits[5]" @input="onDigit(5, $event)" @keydown="onKey(5, $event)" @focus="$event.target.select()"
+                   :aria-invalid="error ? 'true' : 'false'"
+                   class="otp-box w-[var(--otp-w)] h-[var(--otp-h)] p-0 text-center font-login text-[clamp(19px,4.6vw,23px)] font-extrabold tracking-[0.04em] text-ink bg-[#f6f9fe] border-[1.5px] border-line rounded-[14px] outline-none transition-[border-color,box-shadow,background-color] duration-[180ms] focus:bg-white focus:border-brand-400 focus:shadow-[0_0_0_4px_rgba(47,134,224,.16)]"
+                   :class="{ 'is-invalid': error }">
           </div>
-          <p class="login-error login-code-message" x-show="hasError" x-text="errorMessage" aria-live="polite"></p>
-          <p class="login-feedback login-code-message" x-show="isValid" x-text="successMessage" aria-live="polite"></p>
-          <button class="login-submit" type="submit">
-            <span>تأیید و ورود</span>
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-        </form>
-        <p class="login-organization-copy">مدیریت فناوری اطلاعات، امنیت فضای مجازی و شبکه دولت<br>استانداری مازندران</p>
-        <footer class="login-credit">
-          <span>طراحی و توسعه یافته توسط</span>
-          <a href="https://irancompile.com/" target="_blank" rel="noopener noreferrer">شرکت مهندسی صدرا رایانه نوین طبرستان</a>
-        </footer>
-      </section>
 
-      <div class="login-slider" data-login-slider role="region" aria-roledescription="اسلایدشو" aria-label="معرفی سامانه"></div>
-    </div>
+          <p id="otp-error" role="alert" x-cloak x-show="error" x-text="error"
+             class="m-0 text-[13.5px] font-bold text-danger text-center"></p>
+
+          <p x-cloak x-show="notice" x-text="notice"
+             class="m-0 text-[13.5px] font-bold text-brand-600 text-center"></p>
+        </div>
+
+        <button type="submit" :disabled="checking || !phone"
+                class="flex items-center justify-center gap-2.5 w-full h-[var(--control-h)] mt-5 font-login text-[17px] font-extrabold text-white border-0 rounded-[14px] cursor-pointer bg-[linear-gradient(180deg,#1a74d4_0%,#12579c_100%)] shadow-[0_12px_24px_-12px_rgba(18,87,156,.95)] transition-[transform,box-shadow,filter] duration-150 hover:brightness-[1.07] hover:-translate-y-px hover:shadow-[0_16px_28px_-12px_rgba(18,87,156,.95)] active:translate-y-0 disabled:opacity-[.72] disabled:cursor-progress disabled:translate-y-0 focus-visible:[outline:3px_solid_#ff9b24] focus-visible:[outline-offset:3px]">
+          <span x-text="checking ? 'در حال بررسی…' : 'تأیید و ورود'">تأیید و ورود</span>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="w-5 h-5">
+            <path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <!-- ارسال مجدد -->
+        <div class="flex items-center justify-between gap-3 mt-4 text-[13.5px] font-bold">
+          <span class="text-muted" x-show="left > 0" x-cloak>
+            ارسال مجدد کد تا
+            <bdi dir="ltr" class="text-ink font-extrabold" x-text="clock()"></bdi>
+          </span>
+          <button type="button" x-show="left === 0" x-cloak @click="resend"
+                  class="text-brand-600 bg-transparent border-0 p-0 cursor-pointer font-bold rounded-md hover:underline focus-visible:[outline:3px_solid_#ff9b24] focus-visible:[outline-offset:3px]">
+            ارسال مجدد کد
+          </button>
+
+          <a href="/login/"
+             class="text-ink-soft rounded-md hover:text-brand-600 hover:underline focus-visible:[outline:3px_solid_#ff9b24] focus-visible:[outline-offset:3px]">
+            بازگشت به ورود
+          </a>
+        </div>
+
+        <p class="mt-4 text-[12.5px] font-medium leading-[2] text-muted text-center">
+          نسخهٔ نمایشی: برای تست، کد <bdi dir="ltr" class="font-extrabold text-ink-soft">123456</bdi> را وارد کنید.
+        </p>
+      </form>
+
+      <!-- ---------- حالت موفق ---------- -->
+      <div class="mt-[var(--form-mt)] text-center" x-show="success" x-cloak>
+        <span aria-hidden="true"
+              class="inline-flex items-center justify-center w-[72px] h-[72px] rounded-full bg-[#e9f7ef] text-[#18915a]">
+          <svg viewBox="0 0 24 24" fill="none" class="w-9 h-9">
+            <path d="M5 13l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <h2 class="m-0 mt-4 text-[clamp(21px,2vw,26px)] font-extrabold text-ink">ورود موفق</h2>
+        <p class="m-0 mt-2.5 text-[14.5px] font-medium leading-[var(--lead-lh)] text-muted">
+          هویت شما تأیید شد؛ به زودی به صفحه اصلی سامانه منتقل می‌شوید.
+        </p>
+        <a href="/login/"
+           class="inline-flex items-center justify-center gap-2.5 w-full h-[var(--control-h)] mt-6 font-login text-[16px] font-extrabold text-brand-600 bg-[#eaf3ff] border-0 rounded-[14px] no-underline cursor-pointer transition-[filter] duration-150 hover:brightness-[.97] focus-visible:[outline:3px_solid_#ff9b24] focus-visible:[outline-offset:3px]">
+          بازگشت به صفحه ورود
+        </a>
+      </div>
+
+      <footer class="mt-auto pt-[var(--foot-pt)] text-center max-[1023px]:mt-[clamp(26px,5vh,40px)]">
+        <p class="foot-org m-0 text-[13.5px] font-bold leading-[2.1] text-ink-soft">
+          مدیریت فناوری اطلاعات، امنیت فضای مجازی و شبکه دولت<br>
+          استانداری مازندران
+        </p>
+        <p class="foot-credit mt-3 text-[11.5px] font-medium text-muted">
+          طراحی و توسعه یافته توسط
+          <a href="https://irancompile.com/" target="_blank" rel="noopener noreferrer"
+             class="inline-block mt-[3px] text-[13px] font-extrabold text-ink-soft no-underline rounded-md hover:text-brand-600 hover:underline focus-visible:[outline:3px_solid_#ff9b24] focus-visible:[outline-offset:3px]">شرکت مهندسی صدرا رایانه نوین طبرستان</a>
+        </p>
+      </footer>
+    </section>
+
   </main>
   <script type="module" src="/src/login-verify.js"></script>
 </body>

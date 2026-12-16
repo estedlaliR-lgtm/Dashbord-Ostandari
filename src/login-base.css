@@ -1,0 +1,25 @@
+/* پایهٔ مشترک صفحات ورود و تأیید کد */
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("./assets/fonts/vazirmatn.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IranNastaliq";
+  src: url("./assets/fonts/IranNastaliq.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+[x-cloak] { display: none !important; }
+
+/* احترام به تنظیمات کاهش حرکت */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}

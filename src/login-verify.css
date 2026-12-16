@@ -1,0 +1,61 @@
+/* صفحه تأیید کد — استایل‌های اختصاصی؛ فونت و پایه در login-base.css */
+/* ---------- توکن‌های اندازه ---------- */
+:root {
+  --pad-x:   clamp(28px, 3.6vw, 52px);
+  --pad-y:   clamp(32px, 4.6vh, 52px);
+  --brand-w: clamp(96px, 11vw, 124px);
+  --head-mt: clamp(22px, 3.4vh, 34px);
+  --form-mt: clamp(24px, 3.6vh, 34px);
+  --foot-pt: 24px;
+  --lead-lh: 2;
+  --control-h: 58px;
+  /* باکس‌های کد تأیید */
+  --otp-w:   clamp(40px, 11vw, 52px);
+  --otp-h:   clamp(52px, 13vw, 64px);
+  --otp-gap: clamp(7px, 2vw, 11px);
+}
+
+/* دسکتاپ کوتاه */
+@media (min-width: 1024px) and (max-height: 820px) {
+  :root {
+    --pad-y:   clamp(24px, 3.6vh, 36px);
+    --brand-w: clamp(84px, 9vw, 104px);
+    --head-mt: 20px;
+    --lead-lh: 1.85;
+    --form-mt: 22px;
+    --foot-pt: 18px;
+    --control-h: 52px;
+    --otp-h:   clamp(48px, 11vh, 56px);
+  }
+}
+@media (min-width: 1024px) and (max-height: 700px) {
+  :root {
+    --pad-y:     16px;
+    --brand-w:   72px;
+    --head-mt:   12px;
+    --lead-lh:   1.7;
+    --form-mt:   14px;
+    --foot-pt:   12px;
+    --control-h: 52px;
+    --otp-h:     46px;
+  }
+  .eyebrow    { margin-bottom: 6px !important; padding: 4px 12px !important; }
+  .lead       { margin-top: 6px !important; }
+  .foot-org   { line-height: 1.9 !important; }
+  .foot-credit{ margin-top: 8px !important; }
+}
+
+/* ---------- باکس کد: حالت خطا ---------- */
+.otp-box.is-invalid {
+  background: #fff;
+  border-color: #d2455a;
+  box-shadow: 0 0 0 4px rgba(210, 69, 90, .13);
+  color: #d2455a;
+}
+
+/* ---------- موبایلِ خیلی کوتاه ---------- */
+@media (max-width: 1023px) and (max-height: 640px) {
+  .hero      { height: auto !important; min-height: 150px !important; padding: 20px !important; }
+  .badge     { display: none !important; }
+  .head-block{ margin-top: 18px !important; }
+}

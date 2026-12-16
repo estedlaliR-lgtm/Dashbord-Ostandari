@@ -3,45 +3,174 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#eef5ff">
+  <meta name="theme-color" content="#04102a">
   <meta name="description" content="ورود به سامانه مدیریت شبکه دولت استانداری مازندران">
   <title>ورود | سامانه مدیریت شبکه دولت</title>
 </head>
-<body class="login-page">
-  <main class="login-page-main" x-data="loginController" aria-labelledby="login-title">
-    <div class="login-bg" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="login-layout">
-      <section class="login-card" aria-label="ورود به سامانه مدیریت شبکه دولت">
-        <header class="login-brand">
-          <img class="login-emblem" src="/src/assets/login/emblem.svg" alt="نشان جمهوری اسلامی ایران و عنوان سازمان">
-          <div class="login-brand-rule" aria-hidden="true"></div>
-        </header>
+<body x-data="loginApp"
+      class="min-h-dvh grid place-items-center p-6 max-[699px]:p-0 bg-navy-950 font-login text-ink antialiased">
 
-        <form class="login-form" @submit.prevent="submitLogin" novalidate>
-          <h1 id="login-title" class="login-title">سامانه مدیریت شبکه دولت</h1>
-          <label class="login-phone-field" :class="{ 'is-invalid': hasError }">
-            <span class="sr-only">شماره همراه</span>
-            <svg class="login-phone-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M7.2 4.5 9.5 4a1.4 1.4 0 0 1 1.6.8l1.1 2.7a1.4 1.4 0 0 1-.3 1.5l-1.3 1.3a11.8 11.8 0 0 0 4.1 4.1l1.3-1.3a1.4 1.4 0 0 1 1.5-.3l2.7 1.1a1.4 1.4 0 0 1 .8 1.6l-.5 2.3a1.8 1.8 0 0 1-1.8 1.4C10.9 19.2 4.8 13.1 4.8 5.9A1.8 1.8 0 0 1 6.2 4.1Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- پس‌زمینهٔ تزئینی -->
+  <div aria-hidden="true" class="fixed inset-0 z-0 overflow-hidden pointer-events-none"
+       style="background:linear-gradient(155deg,#04102a 0%,#061a3d 45%,#071f4a 100%)">
+    <span class="absolute rounded-full blur-[10px]"
+          style="width:62vw;height:62vw;top:-26vw;right:-14vw;background:radial-gradient(circle,rgba(47,134,224,.55),transparent 65%)"></span>
+    <span class="absolute rounded-full blur-[10px]"
+          style="width:46vw;height:46vw;bottom:-20vw;left:-12vw;background:radial-gradient(circle,rgba(255,155,36,.3),transparent 65%)"></span>
+    <span class="absolute inset-0"
+          style="background-image:radial-gradient(rgba(255,255,255,.13) 1px,transparent 1.3px);background-size:28px 28px;-webkit-mask-image:radial-gradient(ellipse at 50% 42%,#000 15%,transparent 78%);mask-image:radial-gradient(ellipse at 50% 42%,#000 15%,transparent 78%)"></span>
+  </div>
+
+  <main class="shell relative z-10 w-full max-w-[1280px] min-h-[min(780px,calc(100dvh_-_48px))] grid grid-cols-[clamp(320px,55%,480px)_minmax(0,1fr)] bg-white rounded-[28px] overflow-hidden shadow-[0_44px_90px_-34px_rgba(2,10,28,.72),0_0_0_1px_rgba(255,255,255,.06)] max-[699px]:flex max-[699px]:flex-col max-[699px]:min-h-dvh max-[699px]:rounded-none max-[699px]:shadow-none">
+
+    <!-- ================= پنل تصویری ================= -->
+    <section class="hero relative order-2 flex flex-col min-w-0 min-h-0 overflow-hidden isolate text-white bg-navy-900 px-[var(--pad-x)] py-[var(--pad-y)] max-[699px]:order-first max-[699px]:flex-none"
+         aria-label="معرفی سامانه">
+      <img src="/src/assets/login/building-photo.jpg" alt="" aria-hidden="true"
+           class="absolute inset-0 -z-[2] w-full h-full object-cover opacity-55">
+      <span aria-hidden="true" class="absolute inset-0 -z-[1]"
+            style="background:radial-gradient(circle at 72% 18%,rgba(47,134,224,.5),transparent 55%),linear-gradient(165deg,rgba(6,26,61,.7) 0%,rgba(4,16,42,.95) 72%)"></span>
+
+      <div class="flex flex-col gap-[clamp(16px,2.6vh,26px)] flex-1 min-h-0">
+        <p class="badge self-start inline-flex items-center gap-2 px-4 py-2 text-[13.5px] font-bold text-[#eaf3ff] bg-white/10 border border-white/[.22] rounded-full backdrop-blur-[8px]">
+          <span class="w-2 h-2 rounded-full bg-gold shadow-[0_0_0_4px_rgba(255,155,36,.28)]"></span>
+          استانداری مازندران
+        </p>
+
+        <h2 class="m-0 font-nastaliq font-normal leading-[2] text-[clamp(28px,3vw,46px)] text-white [text-shadow:0_8px_34px_rgba(0,0,0,.45)]">سامانه مدیریت شبکه دولت</h2>
+
+        <div id="slider" class="relative flex-1 min-h-0 flex flex-col"
+             aria-roledescription="اسلایدشو" aria-label="معرفی امکانات سامانه"
+             @mouseenter="stop()" @mouseleave="start()" @focusin="stop()" @focusout="start()">
+
+          <figure class="slide" :class="{ 'is-active': index === 0 }" :aria-hidden="index !== 0">
+            <figcaption class="flex flex-col items-center gap-3 text-center">
+              <span class="inline-flex items-center gap-2 px-[15px] py-[5px] text-[12.5px] font-bold text-[#dcecff] bg-white/[.12] border border-white/20 rounded-full">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>اتصال یکپارچه
+              </span>
+              <p class="m-0 text-[clamp(17px,1.6vw,24px)] font-extrabold leading-[1.75] text-white [text-shadow:0_4px_20px_rgba(2,20,48,.5)]">
+                شبکه‌ای یکپارچه، <em class="not-italic text-gold-soft">دولتی متصل</em>
+              </p>
+            </figcaption>
+            <img src="/src/assets/login/slider/1-network.svg" alt="" draggable="false"
+                 class="flex-1 min-h-0 w-full max-w-[540px] mx-auto object-contain">
+          </figure>
+
+          <figure class="slide" :class="{ 'is-active': index === 1 }" :aria-hidden="index !== 1">
+            <figcaption class="flex flex-col items-center gap-3 text-center">
+              <span class="inline-flex items-center gap-2 px-[15px] py-[5px] text-[12.5px] font-bold text-[#dcecff] bg-white/[.12] border border-white/20 rounded-full">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>پایش و مدیریت
+              </span>
+              <p class="m-0 text-[clamp(17px,1.6vw,24px)] font-extrabold leading-[1.75] text-white [text-shadow:0_4px_20px_rgba(2,20,48,.5)]">
+                پایش لحظه‌ای، <em class="not-italic text-gold-soft">مدیریت هوشمند</em>
+              </p>
+            </figcaption>
+            <img src="/src/assets/login/slider/2-monitoring.svg" alt="" draggable="false"
+                 class="flex-1 min-h-0 w-full max-w-[540px] mx-auto object-contain">
+          </figure>
+
+          <figure class="slide" :class="{ 'is-active': index === 2 }" :aria-hidden="index !== 2">
+            <figcaption class="flex flex-col items-center gap-3 text-center">
+              <span class="inline-flex items-center gap-2 px-[15px] py-[5px] text-[12.5px] font-bold text-[#dcecff] bg-white/[.12] border border-white/20 rounded-full">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>امنیت
+              </span>
+              <p class="m-0 text-[clamp(17px,1.6vw,24px)] font-extrabold leading-[1.75] text-white [text-shadow:0_4px_20px_rgba(2,20,48,.5)]">
+                امنیت پایدار، <em class="not-italic text-gold-soft">ارتباط مطمئن</em>
+              </p>
+            </figcaption>
+            <img src="/src/assets/login/slider/3-security.svg" alt="" draggable="false"
+                 class="flex-1 min-h-0 w-full max-w-[540px] mx-auto object-contain">
+          </figure>
+        </div>
+
+        <div class="dots flex justify-center gap-[7px]" role="tablist" aria-label="انتخاب اسلاید">
+          <button type="button" class="dot" :class="{ 'is-active': index === 0 }" role="tab"
+                  :aria-selected="index === 0" aria-label="اسلاید ۱" @click="go(0)"></button>
+          <button type="button" class="dot" :class="{ 'is-active': index === 1 }" role="tab"
+                  :aria-selected="index === 1" aria-label="اسلاید ۲" @click="go(1)"></button>
+          <button type="button" class="dot" :class="{ 'is-active': index === 2 }" role="tab"
+                  :aria-selected="index === 2" aria-label="اسلاید ۳" @click="go(2)"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= پنل فرم ================= -->
+    <section class="panel order-1 flex flex-col min-w-0 px-[var(--pad-x)] py-[var(--pad-y)] bg-white overflow-y-auto max-[699px]:flex-1 max-[699px]:overflow-visible">
+      <header class="flex flex-col items-center">
+        <img src="/src/assets/login/emblem.svg" width="124" height="115"
+             alt="نشان جمهوری اسلامی ایران و عنوان سازمان"
+             class="w-[var(--brand-w)] h-auto">
+        <span aria-hidden="true"
+              class="w-[var(--brand-w)] h-[3px] mt-2 rounded-[3px]"
+              style="background:linear-gradient(90deg,transparent,#ff9b24,transparent)"></span>
+      </header>
+
+      <div class="head-block mt-[var(--head-mt)] text-center">
+        <span class="eyebrow inline-block mb-2.5 px-3.5 py-[5px] text-[12.5px] font-extrabold text-brand-600 bg-[#eaf3ff] rounded-full">ورود کاربران</span>
+        <h1 class="m-0 text-[clamp(23px,2.1vw,30px)] font-extrabold leading-[1.7] tracking-[-0.01em] text-ink">سامانه مدیریت شبکه دولت</h1>
+        <p class="lead mt-2.5 text-[14.5px] font-medium leading-[var(--lead-lh)] text-muted">
+          برای ورود، شماره همراه خود را وارد کنید.<br>
+          <span class="lead-sub">کد تأیید از طریق پیامک برای شما ارسال می‌شود.</span>
+        </p>
+      </div>
+
+      <form class="mt-[var(--form-mt)]" novalidate @submit.prevent="submit">
+        <div class="flex flex-col gap-[9px]">
+          <label for="phone" class="text-[14px] font-bold text-ink-soft">شماره همراه</label>
+
+          <div class="field-box flex items-center gap-3 h-[var(--control-h)] px-[18px] bg-[#f6f9fe] border-[1.5px] border-line rounded-[14px] transition-[border-color,box-shadow,background-color] duration-[180ms] focus-within:bg-white focus-within:border-brand-400 focus-within:shadow-[0_0_0_4px_rgba(47,134,224,.16)]"
+               :class="{ 'is-invalid': error }">
+
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="field-icon flex-none w-[22px] h-[22px] text-brand-600">
+              <path d="M7.2 4.5 9.5 4a1.4 1.4 0 0 1 1.6.8l1.1 2.7a1.4 1.4 0 0 1-.3 1.5l-1.3 1.3a11.8 11.8 0 0 0 4.1 4.1l1.3-1.3a1.4 1.4 0 0 1 1.5-.3l2.7 1.1a1.4 1.4 0 0 1 .8 1.6l-.5 2.3a1.8 1.8 0 0 1-1.8 1.4C10.9 19.2 4.8 13.1 4.8 5.9A1.8 1.8 0 0 1 6.2 4.1Z"
+                    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            <input x-model="phone" @input="clearError" type="tel" inputmode="numeric" autocomplete="tel" maxlength="11" placeholder="شماره همراه خود را وارد کنید" aria-label="شماره همراه" :aria-invalid="hasError">
-          </label>
-          <p class="login-error" x-show="hasError" x-text="errorMessage" aria-live="polite"></p>
-          <p class="login-feedback" x-show="isValid" x-text="successMessage" aria-live="polite"></p>
-          <button class="login-submit" type="submit">
-            <span>ورود</span>
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-        </form>
-        <p class="login-organization-copy">مدیریت فناوری اطلاعات، امنیت فضای مجازی و شبکه دولت<br>استانداری مازندران</p>
-        <footer class="login-credit">
-          <span>طراحی و توسعه یافته توسط</span>
-          <a href="https://irancompile.com/" target="_blank" rel="noopener noreferrer">شرکت مهندسی صدرا رایانه نوین طبرستان</a>
-        </footer>
-      </section>
 
-      <div class="login-slider" data-login-slider role="region" aria-roledescription="اسلایدشو" aria-label="معرفی سامانه"></div>
-    </div>
+            <input id="phone" name="phone" type="tel" dir="ltr" x-ref="phone"
+                   inputmode="numeric" autocomplete="tel" maxlength="10"
+                   placeholder="911 - 000 - 000"
+                   aria-label="شماره همراه با پیش‌شماره ۹۸"
+                   aria-describedby="phone-error"
+                   :aria-invalid="error ? 'true' : 'false'"
+                   @input="onInput($event)"
+                   class="flex-1 min-w-0 h-full p-0 font-login text-[17px] font-bold tracking-[0.04em] text-left text-ink bg-transparent border-0 outline-none placeholder:text-[15px] placeholder:font-medium placeholder:tracking-[0.02em] placeholder:text-[#93a5c2]">
+
+            <!-- پیش‌شماره در سمت چپ باکس -->
+            <span dir="ltr" aria-hidden="true"
+                  class="field-cc flex-none self-stretch inline-flex items-center gap-2 pr-[13px] border-r-[1.5px] border-r-line-strong">
+              <img src="/src/assets/login/flag-ir.svg" alt="" width="26" height="16"
+                   class="w-[26px] h-4 rounded-[3px] object-cover shadow-[0_0_0_1px_rgba(15,37,71,.16)]">
+              <span class="text-[15.5px] font-extrabold tracking-[0.02em] text-ink">+98</span>
+            </span>
+          </div>
+
+          <p id="phone-error" role="alert" x-cloak x-show="error" x-text="error"
+             class="m-0 text-[13.5px] font-bold text-danger"></p>
+        </div>
+
+        <button type="submit" :disabled="sending"
+                class="flex items-center justify-center gap-2.5 w-full h-[var(--control-h)] mt-5 font-login text-[17px] font-extrabold text-white border-0 rounded-[14px] cursor-pointer bg-[linear-gradient(180deg,#1a74d4_0%,#12579c_100%)] shadow-[0_12px_24px_-12px_rgba(18,87,156,.95)] transition-[transform,box-shadow,filter] duration-150 hover:brightness-[1.07] hover:-translate-y-px hover:shadow-[0_16px_28px_-12px_rgba(18,87,156,.95)] active:translate-y-0 disabled:opacity-[.72] disabled:cursor-progress disabled:translate-y-0 focus-visible:[outline:3px_solid_#ff9b24] focus-visible:[outline-offset:3px]">
+          <span x-text="sending ? 'در حال انتقال…' : 'ورود'">ورود</span>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="w-5 h-5">
+            <path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </form>
+
+      <footer class="mt-auto pt-[var(--foot-pt)] text-center">
+        <p class="foot-org m-0 text-[13.5px] font-bold leading-[2.1] text-ink-soft">
+          مدیریت فناوری اطلاعات، امنیت فضای مجازی و شبکه دولت<br>
+          استانداری مازندران
+        </p>
+        <p class="foot-credit mt-3 text-[11.5px] font-medium text-muted">
+          طراحی و توسعه یافته توسط
+          <a href="https://irancompile.com/" target="_blank" rel="noopener noreferrer"
+             class="inline-block mt-[3px] text-[13px] font-extrabold text-ink-soft no-underline rounded-md hover:text-brand-600 hover:underline focus-visible:[outline:3px_solid_#ff9b24] focus-visible:[outline-offset:3px]">شرکت مهندسی صدرا رایانه نوین طبرستان</a>
+        </p>
+      </footer>
+    </section>
+
   </main>
   <script type="module" src="/src/login.js"></script>
 </body>
